@@ -6,7 +6,7 @@ import com.medialiteracy.model.FlagLevel
 import java.time.LocalDate
 
 /** The labeling codebook the fixtures follow (docs/benchmark/codebook.md). Bump it with the codebook. */
-const val CODEBOOK_VERSION = 15
+const val CODEBOOK_VERSION = 16
 
 object Report {
     private const val MAX_LISTED = 40
@@ -134,7 +134,7 @@ object Report {
         appendLine("${ds.source}. Year ${ds.year}, license ${ds.licence}.")
         appendLine()
         appendLine("**Sealed until ${ds.sealedUntil}.** $rows rows, not scored, not gated, never listed. " +
-            "Its first score after that day is the honest test of whatever rule pack is current then.")
+            "Its first score after that day, on the rule pack it was sealed at, is the honest test of that pack.")
         appendLine()
     }
 

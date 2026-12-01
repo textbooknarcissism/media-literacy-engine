@@ -16,13 +16,45 @@ Work that is finished but not yet released sits under **Unreleased** at the top.
 
 ## Unreleased
 
-Documentation only, no verdict changes. The 1.1.0 entry now says why that version has no git tag.
+Nothing yet.
+
+## 1.5.0 (2026-11-30)
+
+Rule pack 44, codebook 16. A guess nobody owns that carries an early-science claim is now shown as early science alone, as codebook 16 already said: "Scientists discover miracle cure that could end ageing" names Early science and no longer Speculation beside it. The level does not change, because early science alone is already strong. The documentation is brought up to this release: the README examples match what the engine prints, the techniques table and the taxonomy describe a guess nobody owns, position 22 records the reasoning, the roadmap and benchmark figures are current, and the methodology lists every dataset the benchmark uses.
+
+**For apps.** Nothing to handle in code. Fewer headlines show Speculation next to Early science.
+
+## 1.4.0 (2026-11-30)
+
+Rule pack 43, codebook 16. A guess nobody owns is now flagged, fewer wrong flags, and a few more teases caught, all from the same Know News exports.
+
+Rule pack 43 and codebook 16 flag a guess nobody owns. When the outlet's own "could", "may" or "might" carries the news and the headline names nobody as the one guessing, the headline gets a gentle Speculation flag with the question "Whose guess is this, and what is it based on?": "California suit against OpenAI could be a roadmap for other states", "What the blue wave could mean for California's economy". The hedge itself is honest wording. What the headline holds back is whose guess it is. Since codebook 10 a lone "could" had been fair. Two Know News exports marked 13 such headlines as misses, and of three versions measured, only this one caught all 13. Left alone: a guess credited to anyone (a speaker, a study, "…, regulator says", "Fears…"), signed opinion, first person, questions, quotations, weather forecasts, a legal next step ("could face charges"), permission and advice, a past "could" ("could only watch"), idioms, the month, names ("Devil May Cry"), and "5 ways states could…".
+
+- Labeled rows with a "could", "may" or "might" were relabeled under codebook 16: two blind passes and an adjudicator, held-out rows unseen by the rule writer. 64 tuning and 13 held-out headlines moved from honest to Speculation.
+- Measured on held-out headlines: honest headlines left alone 1,215 of 1,250 (97.2%), up from 97.1%, with one honest headline newly flagged in context-2026; clickbait caught 132 of 299, up from 113.
+- The cost is real. Ordinary news hedges are now flagged too: "Sony may cut PS3 prices", "Saturn moon may contain liquid water". On the 2016 research set, which uses its own definition, about 140 headlines labeled honest are now flagged.
+- Headlines that already had another technique and now also have this one show two techniques, so they move from gentle to strong.
+- The sealed test set `sealed-2026-11-30` was labeled under codebook 15, so on 2026-12-28 it is scored on rule pack 42, the pack it was sealed at, not on this one.
+
+Rule pack 42 catches teases those exports missed: "comes with a catch" (a catch the headline names, such as "a $299 monthly catch", is left alone), a closing "— with an asterisk", "one big flaw" and "one big gripe", "People are pissed about…", "a mind-bending milestone", and "X. What's the reality?". None of these matches a headline labeled honest in the tuning sets.
+
+Rule pack 41 removed wrong flags. A review of two exports from the Know News app found headlines flagged for the wrong reason: an idiom read as anger ("EU takes aim at tech giants", "an oil feud"), a literal word read as alarm ("strike at a military air base", "chilling with your partner", "Horror Box Office"), a band name read as a sneer ("Bone Thugs-N-Harmony"), a named speaker or a poll read as a vague crowd ("30% of polled players", "ambulance drivers say"), and a label or idiom read as a held-back name ("F1 in Qatar: … this track", "can't keep this up"). Rule pack 41 leaves 34 such headlines alone. The pack notes list each change.
+
+- "takes aim at", "strike at" and "strikes at" no longer flag.
+- "don't miss" now gives a gentle flag instead of a strong one, and stands down for open enrollment.
+- "humiliation" alone no longer flags.
+
+Measured cost: on the held-out headlines of the harvested set, one more honest headline is left alone (849 to 850 of 876), and two fewer clickbait headlines are caught (72 to 70 of 164). That trade is deliberate. A wrong flag costs a teaching tool more than a missed one.
+
+**For apps.** Nothing to handle in code. No technique is added or renamed. Some headlines that were flagged before are no longer flagged, and more headlines now carry a gentle Speculation flag with its own question.
+
+The 1.1.0 entry now says why that version has no git tag.
 
 ## 1.3.1 (2026-11-22)
 
 Rule pack 40, codebook 15. Documentation only, no verdict changes. The README has a new "Why it exists" section on where MLE came from, and METHODOLOGY.md §1 opens with a longer version of it. The README version badge is corrected.
 
-**For apps:** nothing to do. The engine flags exactly as 1.3.0 does.
+**For apps.** nothing to do. The engine flags exactly as 1.3.0 does.
 
 ## 1.3.0 (2026-11-22)
 

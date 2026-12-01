@@ -1,6 +1,6 @@
 {
-  "version": 40,
-  "notes": "Version 40 adds a new technique, social_scraping (\"Social scraping\") on 2026-11-21 (codebook 15): a crowd of unknown size and its reaction reported as the news (\"Fans are furious\", \"People are just realizing\", \"The internet reacts\"), often built from a few social media posts. One new signal, crowd_reaction: a crowd word, optional helpers and a reaction word, left alone for a real count, a named speaker, people in the story stating a fact, a negated claim, a leading quote, shopping copy, first person, a study, poll or bug report, and the writer cheering the reader on. The crowd phrases that sat in vague_sourcing (\"people are saying\", \"many are saying\", \"fans brand\", \"viewers brand\", \"shoppers say\", \"shoppers reveal\", \"customers say\", \"diners say\") move here unchanged, with the same weights.",
+  "version": 44,
+  "notes": "Version 44 (2026-11-30, codebook 16 unchanged): a guess nobody owns that carries an early-science claim is shown as early science alone, as codebook 16 says (\"Scientists discover miracle cure that could end ageing\"). Version 43 (2026-11-30, codebook 16): a guess nobody owns, the outlet's own \"could\", \"may\" or \"might\" carrying the news with nobody named as the one guessing, is speculative_hedge (signal unowned_guess), from the reviewer's Know News exports. Version 42 (2026-11-30, codebook 15 unchanged) adds the teases from two Know News exports that the owner flagged and the reviews agreed on. tease_formula: an unnamed catch (\"comes with a catch\"; a named one such as \"a $299 monthly catch\" is left alone) and a closing \"— with an asterisk\". counted_slot: \"one big flaw\", \"one big gripe\", downsides and drawbacks. crowd_reaction: \"pissed\" (\"People are pissed about…\"). intrigue_slot: \"mind-bending\", \"mind-blowing\", \"jaw-dropping\". leading_question: \"X. What's the reality?\" (still cancelled by a named speaker, so \"Xi said … What's the reality?\" stays unflagged). None of these match a tuning row labeled NONE. Version 41 (same day) removed 34 wrong flags from the same exports; see CHANGELOG.md.",
   "allCapsAllowlist": [],
   "thresholds": {
     "subtle": 0.5,
@@ -167,7 +167,9 @@
         "sickening residents",
         "sickening at least",
         "sickening more than",
-        "sickening nearly"
+        "sickening nearly",
+        "chilling with",
+        "just chilling"
       ],
       "muteSignals": [
         "named_attribution",
@@ -219,7 +221,6 @@
         "sparked fury",
         "furious backlash",
         "war of words",
-        "takes aim at",
         "warning shot",
         "takes a swipe",
         "breaks ranks",
@@ -246,7 +247,6 @@
         "humiliates",
         "humiliated",
         "humiliating",
-        "humiliation",
         "brutally humiliates",
         "bash",
         "bashes",
@@ -257,8 +257,6 @@
         "feud",
         "feuds",
         "feuding",
-        "strikes at",
-        "strike at",
         "plunge dagger",
         "plunges dagger",
         "row erupts",
@@ -361,7 +359,23 @@
         "jibe with",
         "jibes with",
         "fast & furious",
-        "fast and furious"
+        "fast and furious",
+        "hits back at rivals",
+        "hit back at rivals",
+        "hits back at competitors",
+        "hit back at competitors",
+        "oil feud",
+        "sanctions feud",
+        "trade feud",
+        "tariff feud",
+        "diplomatic feud",
+        "border feud",
+        "water feud",
+        "gas feud",
+        "energy feud",
+        "budget feud",
+        "tax feud",
+        "land feud"
       ],
       "softTerms": [
         "backlash",
@@ -375,7 +389,8 @@
         "snub",
         "snubs",
         "snubbed",
-        "branded"
+        "branded",
+        "humiliation"
       ],
       "muteSignals": [
         "named_attribution",
@@ -394,13 +409,15 @@
     {
       "id": "speculative_hedge",
       "questions": {
-        "term:may": "Does the headline say how likely this is, or only that it's possible?"
+        "term:may": "Does the headline say how likely this is, or only that it's possible?",
+        "signal:unowned_guess": "Whose guess is this, and what is it based on?"
       },
       "weight": 0.35,
       "noticeWeight": 0.5,
       "enabledByDefault": true,
       "noticeSignals": [
-        "speculative_financial_cataphora"
+        "speculative_financial_cataphora",
+        "unowned_guess"
       ],
       "noticeTerms": [
         "poised to surge",
@@ -447,7 +464,9 @@
         "prototype",
         "years away",
         "proof of concept",
-        "researchers caution"
+        "researchers caution",
+        "brink of starvation",
+        "brink of famine"
       ]
     },
     {
@@ -873,8 +892,6 @@
         "issued urgent warning",
         "issues urgent warning",
         "act now",
-        "don't miss",
-        "dont miss",
         "last chance",
         "happening now",
         "key date nears",
@@ -895,7 +912,6 @@
         "immediately throw away",
         "throw away immediately",
         "fresh chaos",
-        "time is running out",
         "move funds fast",
         "crucial deadline",
         "final chance",
@@ -907,7 +923,11 @@
         "before it sells out",
         "grab them before",
         "need to book now",
-        "to snap up before"
+        "to snap up before",
+        "don't miss",
+        "dont miss",
+        "time is running out to",
+        "time is running out for you"
       ],
       "cancelIfPresent": [
         "police",
@@ -932,7 +952,11 @@
         "urgent appeal",
         "donor appeal",
         "blood appeal",
-        "urgent care"
+        "urgent care",
+        "open enrollment",
+        "open enrolment",
+        "enrollment period",
+        "enrolment period"
       ],
       "softTerms": [
         "developing",

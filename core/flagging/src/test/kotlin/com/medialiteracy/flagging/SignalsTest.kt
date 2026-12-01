@@ -88,6 +88,7 @@ class SignalsTest {
             "withheld_discovery_hook" to "Scientists just discovered a massive structure under Antarctica",
             "tell_all_why_hook" to "Hollywood star reveals why she stepped away from acting",
             "speculative_financial_cataphora" to "These stocks could surge in November",
+            "unowned_guess" to "Fighting Fire With Fire Could Save Giant Sequoias",
             "trailing_rhetorical_question" to "Tony Blair would like Andy Burnham to take his advice on rejoining the EU. Should he? | Tom Baldwin",
             "broadsheet_feature_why" to "Why couples are getting divorced later in life",
             "imperative_reaction_hook" to "Hear panelist's reaction to the breaking news",

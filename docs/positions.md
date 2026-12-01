@@ -4,7 +4,7 @@ Research on clickbait and persuasive framing defines techniques in general: with
 
 This document records MLE's answers, the reasons for them, the research they rest on, where they go further than that research, and the evidence MLE has gathered for each. The [codebook](benchmark/codebook.md) is the operational version, written for people labeling headlines; this is the reasoning behind it. Where research is silent or draws the line elsewhere, the project decides, and its own labeled data tests the decision.
 
-**Version:** 2026-11-21, codebook version 15, rule pack 40.
+**Version:** 2026-11-30, codebook version 16, rule pack 44.
 
 **Read position 17 first.** Since 2026-10-22 MLE is run as a teaching tool, not a filter: it speaks only when a flag is clearly right and teaches something, and its catch rate is reported but never a target. Positions 14 and 16 record the period before that; their catch-rate targets and the 70% decision rule are retired.
 
@@ -478,6 +478,18 @@ Read it honestly. The new rules were written after reading `savedyouaclick-2026`
 **Not decided.** A single post presented as the internet ("Woman on TikTok says…", "Internet Sparks Debate") is the same move in a smaller form; neither is caught today.
 
 **Status.** Decided 2026-11-21: a new technique. Codebook version 15, rule pack 40.
+
+### 22. A guess nobody owns is speculation
+
+**The position.** When the outlet's own "could", "may" or "might" carries the news, and the headline names nobody as the one guessing, the headline uses `speculative_hedge`, "Speculation": "California suit against OpenAI could be a roadmap for other states", "What the blue wave could mean for California's economy", "Neanderthals may have used prehistoric glue as an ancient antibiotic". The flag is gentle, and it asks: whose guess is this, and what is it based on?
+
+**Why.** The hedge is honest wording, and version 10 of the codebook was right to say so: "may" is often the most accurate word a reporter has. The trick is elsewhere. The headline puts a guess forward as the news and holds back whose guess it is and what it rests on. That is the "holds back" half of the project's test for clickbait: a headline that makes the story bigger, surer, scarier or more pressing than the facts, or holds something back. Reading the articles behind 16 such headlines from a reader's Know News exports in November 2026 showed the pattern: an investor's quote turned into the outlet's own forecast, a company's claim adopted without its name, a computer model's best case, a job listing reported by another outlet, and, once, a guess the article's own evidence ran against. When the headline names who is guessing, the reader can weigh it, and the hedge is fair.
+
+**Where the line falls.** Three versions were measured on the tuning rows and the exports before anything was built. Flagging every hedge also flagged guesses the headline credits to someone ("…, Polish prime minister warns"). Flagging only a hedge with a big claim or a "your" caught 4 of the 13 headlines the reader had marked as misses, and pointed at two the reader had cleared. Flagging the guess nobody owns caught all 13. A reader then marked four honest-article examples: three were wanted as flags, and the fourth, "Former Venezuelan president Nicolás Maduro could face new torture charges", became the exception for a legal next step. Left alone: a guess credited to anyone (a speaker, an institution, a study or report, "Fears…"), signed opinion, first person, questions, quotations, weather forecasts, a legal next step, permission and advice, a past "could", idioms, the month and names, "N ways X could…", and a clause that only gives the stakes of a plain event. A guess that carries an early-science claim is early science alone.
+
+**What the rules can and cannot do.** One signal, `unowned_guess`, with the spares above. Every labeled 2026 row with a hedge and an honest label (177 rows) was relabeled blind under the new version: two passes, then adjudication, with held-out rows decided by a separate adjudicator and never seen by whoever wrote the rule. 64 tuning and 13 held-out rows moved to Speculation. On held-out rows, pooled left alone moved from 97.1% to 97.2% and caught from 113/286 to 132/299; one held-out honest headline is newly flagged. The cost is real and accepted: plain wire headlines such as "Sony may cut PS3 prices" are flagged now, and on the 2016 research set, which uses its own definition of clickbait, about 140 headlines labeled honest are flagged. "Why X might…" explainers are flagged too, though blind labelers read some as topics. A credit anywhere in the headline spares the guess, so a credit attached to a different clause can hide one.
+
+**Status.** Decided 2026-11-30. Codebook version 16, rule pack 43. Partly reverses version 10 for this one reading; the teaching bar itself is unchanged. The next export from the same reader is the first test on headlines nobody has seen.
 
 ## Open questions
 

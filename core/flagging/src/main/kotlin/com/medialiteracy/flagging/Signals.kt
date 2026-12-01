@@ -347,7 +347,18 @@ internal object Signals {
      */
     private fun announcedAnswerKept(headline: String, match: MatchResult): Boolean =
         !ANSWER_AFTER_COLON.containsMatchIn(headline.substring(match.range.last + 1)) &&
-            QUOTED_SPEECH.findAll(headline).none { it.range.overlaps(match.range) }
+            QUOTED_SPEECH.findAll(headline).none { it.range.overlaps(match.range) } &&
+            !DUTY_TO_EXPLAIN.containsMatchIn(headline.substring(0, match.range.last + 1))
+
+    /**
+     * Someone is required to explain, so the headline reports a rule, not an
+     * answer it is keeping: "developers have to explain why", "require their
+     * devs to explain why" (Know News export, 2026-11-30).
+     */
+    private val DUTY_TO_EXPLAIN = Regex(
+        """\b(?:have|has|had|needs?|must|require[sd]?|requiring|forced|asked|ordered|told)\s+(?:[\p{L}'’-]+\s+){0,2}to\s+explain\s+(?:exactly\s+)?why$""",
+        RegexOption.IGNORE_CASE,
+    )
 
     /**
      * Somebody said something and the headline holds back what: "breaks
@@ -407,6 +418,82 @@ internal object Signals {
         """\b(?:these|those)\s+(?:stocks|shares|lenders|funds|companies|investments)\s+(?:can|could|may|might|will|are\s+poised|are\s+set|to\s+buy)\b""",
         RegexOption.IGNORE_CASE,
     )
+
+    /**
+     * A guess nobody owns (codebook version 16): the outlet's own "could",
+     * "may" or "might" carrying the news, with nobody named as the one
+     * guessing. "Fighting Fire With Fire Could Save Giant Sequoias",
+     * "California suit against OpenAI could be a roadmap for other states". The hedge is honest
+     * wording; what the headline holds back is whose guess it is and what it
+     * rests on. The reviewer marked 13 such headlines in two Know News exports
+     * as misses (2026-11-30); a lone hedge had been fair since version 10.
+     *
+     * Everything the codebook leaves out is checked in [unownedGuess]: a guess
+     * credited to anyone (a reporting verb, a study or report, a "Name:"
+     * lead), signed opinion, first person, a question, a quotation, a legal
+     * next step, permission or advice, a past or negated "could", an idiom,
+     * the month, a name, and "N ways X could" (a list of options, not a guess).
+     */
+    private val GUESS_MODAL = Regex("""\b(?:could|may|might)\b(?!n't)""", RegexOption.IGNORE_CASE)
+    private val GUESS_OWNED = Regex(
+        """\b(?:says?|said|warns?|warned|claims?|claimed|predicts?|predicted|tells?|told|thinks?|think|believes?|believe|expects?|expect|argues?|argue|estimates?|suggests?|suggest|finds?|found|shows?|reports?|reported|rumou?red|fears?|feared|hopes|hoped|worries|notes|noted|decides|decided|ruled|confirms|confirmed|according\s+to|study|studies|survey|poll|trial|research|researchers|analysis|forecasts?|projects|projections?)\b""",
+        RegexOption.IGNORE_CASE,
+    )
+    /** "May" the month or a name, judged only for the word "May" itself. */
+    private val MAY_NAME_BEFORE = Regex("""\b(?:Theresa|Brian|Devil)\s+$""")
+    private val MAY_MONTH_BEFORE = Regex("""\b(?:in|on|since|until|by|last|next|this|early|late|mid|of|from|through)\s+$""", RegexOption.IGNORE_CASE)
+    /** What can follow the month but never the verb "may": "in May, …", "May 5", "in May as prices rose", "Elections in May will…". */
+    private val MAY_MONTH_AFTER = Regex(
+        """^\s*(?:$|[,.;:!?)\-—–]|\d|(?:as|and|when|after|before|while|will|would|was|is|has|had|to|for|with|amid|despite|but|or|Day)\b)""",
+        RegexOption.IGNORE_CASE,
+    )
+    /** A past or negated "could": "could only watch", "could not stop". A negated "may" or "might" is still a guess. */
+    private val COULD_PAST_AFTER = Regex("""^\s*(?:only|barely|hardly|not|never|no\s+longer|do\s+(?:nothing|little))\b""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Who is guessing, said at either end: "Homan: Trump Administration Could…"
+     * (a one-word speaker; a label such as "Analysis:" is not a speaker), or
+     * "…could reach $163B by 2035: budget watchdog".
+     */
+    private val GUESS_ONE_WORD_SPEAKER = Regex("""^\W*(?!(?:Analysis|Exclusive|Watch|Opinion|Explainer|Breaking|Live|Update|Review|Interview|Video|Photos|Pictured|Revealed|Comment|Editorial|Podcast|Quiz|Explained|Factbox|Timeline|Recap|Preview|Listen|Read|Report|Reports|Poll|Rumour|Rumor|Gaming|Tech|Science|Health|Money|Travel|Sport|Sports|Politics|Business|World|News|Weather|Lifestyle|Culture|Deals?)\b)\p{Lu}\p{Ll}[\p{L}'.-]*\s*:\s""")
+    private val GUESS_TRAILING_CREDIT = Regex("""[:|]\s*(?!(?:here|how|why|what|this|these|the\s+truth)\b)(?:[\p{L}\p{N}'.&-]+\s*){1,5}$""", RegexOption.IGNORE_CASE)
+    private val GUESS_NOT_A_GUESS_BEFORE = Regex(
+        """(?:\b(?:I|we)\s+(?:still\s+|really\s+|finally\s+)?|\b(?:showers?|rain|snow|snowfall|storms?|thunderstorms?|fog|frost|winds?|gales?|temperatures?|sleet|hail|drizzle|weather|heatwaves?|cold\s+snap)\s+(?:[\p{L}-]+\s+){0,2}|\bonly\s+(?:[\p{L}'-]+\s+){1,4}|\bas\s+(?:much|soon|fast|best|well|far|long|many|quickly)\s+as\s+(?:[\p{L}'-]+\s+){1,2}|\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\s+ways\s+(?:that\s+)?(?:[\p{L}'-]+\s+){0,3}|\b(?:come|be\s+that\s+as\s+it)\s+|\b(?:begins?|began|commits?|launch(?:es)?|launched|announces?|announced|raises?|raised|unveils?|unveiled|opens?|opened|passes|passed|approves?|approved|signs?|signed|votes?|voted|introduces?|introduced|files?|filed|wins?|won)\b[^?!]{0,80}\b(?:that|which|who)\s+|\b(?:looked|seemed|appeared)\s+(?:like|as\s+if|as\s+though)\s+(?:[\p{L}\p{N}'-]+\s+){0,6})$""",
+        RegexOption.IGNORE_CASE,
+    )
+    private val GUESS_NOT_A_GUESS_AFTER = Regex(
+        """^\s*(?:['"]|(?:still\s+)?face\s+(?:[\p{L}'-]+\s+){0,3}(?:charges?|trial|jail|prison|prosecution|extradition|deportation|sentenc\w*|lawsuits?|fines?|penalt(?:y|ies)|impeachment|investigations?|probes?|sanctions|arrest|disqualification|expulsion)\b|(?:still\s+)?be\s+(?:charged|sued|fined|jailed|sentenced|prosecuted|indicted|extradited|deported|banned|arrested|impeached|disqualified|expelled|convicted|tried)\b|now\s+(?:apply|enter|use|attend|vote|claim|choose)\b|be\s+yours\b|take\s+a\s+(?:lesson|page|leaf)\b|(?:want|wish|like)\s+to\b|as\s+well\b|or\s+may\s+not\b)""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    private val COUNTERFACTUAL_EXPLAINER = Regex("""^\W*(?:How|Why)\b""")
+
+    private fun unownedGuess(headline: String, articleType: ArticleType?): List<MatchResult> {
+        if (labelledOpinion(headline, articleType).isNotEmpty()) return emptyList()
+        if (GUESS_OWNED.containsMatchIn(headline) || namedAttribution(headline).isNotEmpty()) return emptyList()
+        if (SPEAKER_THEN_COLON.containsMatchIn(headline) || GUESS_ONE_WORD_SPEAKER.containsMatchIn(headline)) return emptyList()
+        val firstModal = GUESS_MODAL.find(headline) ?: return emptyList()
+        if (GUESS_TRAILING_CREDIT.find(headline)?.let { firstModal.range.first < it.range.first } == true) return emptyList()
+        val quoted = QUOTED_SPEECH.findAll(headline).map { it.range }.toList()
+        return GUESS_MODAL.findAll(headline).filter { m ->
+            val before = headline.substring(0, m.range.first)
+            val after = headline.substring(m.range.last + 1)
+            val sentenceEnd = after.indexOfFirst { it == '.' || it == '!' || it == '?' }
+            val inQuestion = sentenceEnd >= 0 && after[sentenceEnd] == '?'
+            quoted.none { it.overlaps(m.range) } &&
+                !inQuestion &&
+                !GUESS_NOT_A_GUESS_BEFORE.containsMatchIn(before) &&
+                !GUESS_NOT_A_GUESS_AFTER.containsMatchIn(after) &&
+                // A counterfactual explainer: "How a chatbot and a coach could have gotten LSU kicked out of the SEC".
+                !(COUNTERFACTUAL_EXPLAINER.containsMatchIn(headline) && after.trimStart().startsWith("have ", ignoreCase = true)) &&
+                !(m.value.equals("could", ignoreCase = true) && COULD_PAST_AFTER.containsMatchIn(after)) &&
+                // "May" the month or a name: "in May", "May 5", "Theresa May", "Devil May Cry", or a
+                // capitalized "May" mid-sentence in a headline that is not Title Case.
+                !(m.value == "May" && (MAY_NAME_BEFORE.containsMatchIn(before) || after.trimStart().startsWith("Cry") ||
+                    MAY_MONTH_AFTER.containsMatchIn(after) && (MAY_MONTH_BEFORE.containsMatchIn(before) || after.trimStart().firstOrNull()?.isDigit() == true) ||
+                    (m.range.first > 0 && !isTitleCase(headline))))
+        }.toList()
+    }
 
     private val RHETORICAL_QUESTION_FULL = Regex(
         """^\W*(?:Has|Have|Did|Is|Are|Could|Can|Will)\s+[A-Za-z0-9\s'’-]+\s+(?:just|really|actually|secretly)\b.*?\?\s*$""",
@@ -533,7 +620,7 @@ internal object Signals {
 
     /** Listicle format with relative clauses, second-person pronouns, or narrative subjects, allowing 0-2 adjectives. */
     private val VIRAL_LISTICLE_HOOK = Regex(
-        """^\d+\s+(?:(?:[A-Za-z-]+\s+){0,2})?(?!ways\s+to\b)(?:times|things|reasons|ways|products|photos|pictures|tweets|posts|confessions|facts|recipes|secrets|charts|hacks|lessons|signs|gifs|illustrations|moments|jokes|outfits|items|tricks|comebacks|decorations|memes|quotes|mistakes|errors|habits)\s+(?:[A-Z][\p{L}'.-]*|that|you|to|every|only|who|will|we|from|in|about|wish|sum\s+up|are\b|everyone|nobody|never)\b""",
+        """^\d+\s+(?:(?:[A-Za-z-]+\s+){0,2})?(?!ways\s+to\b)(?!ways\s+(?!you\b)[\p{L}-]+\s+(?:could|can|might|may|should)\b)(?:times|things|reasons|ways|products|photos|pictures|tweets|posts|confessions|facts|recipes|secrets|charts|hacks|lessons|signs|gifs|illustrations|moments|jokes|outfits|items|tricks|comebacks|decorations|memes|quotes|mistakes|errors|habits)\s+(?:[A-Z][\p{L}'.-]*|that|you|to|every|only|who|will|we|from|in|about|wish|sum\s+up|are\b|everyone|nobody|never)\b""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -751,6 +838,8 @@ internal object Signals {
         "a", "an", "the", "it", "he", "she", "they", "we", "you", "i", "means", "latest",
         "same", "type", "kind", "sort", "very", "particular", "much", "many", "all", "too",
         "so", "just", "again", "also", "here", "there", "now", "way",
+        // Know News export, 2026-11-30: idioms, not a hidden thing ("can't keep this up", "like this before").
+        "up", "far", "often", "soon",
         "world", "planet", "earth", "place", "point", "stage", "moment", "age", "generation",
         "life", "side", "election", "government", "case",
         // Rule pack 30: the thing is the graphic itself, which the story shows.
@@ -804,12 +893,42 @@ internal object Signals {
     private val NAME_THEN_COLON = Regex("""^\W*\p{Lu}[\p{L}'’.-]*(?:\s+\p{Lu}[\p{L}'’.-]*){0,3}\s*:""")
     private val SENTENCE_START = Regex("""(?:^|[.!?:]\s+|\s-\s|['"]\s*)$""")
 
+    /** "this weird", "this good": a degree word, not a hidden thing (Know News export, 2026-11-30). */
+    private val DEGREE_WORDS = setOf(
+        "weird", "strange", "bizarre", "crazy", "good", "bad", "big", "small", "long", "fast", "slow",
+        "hard", "easy", "cheap", "expensive", "high", "low", "close", "popular", "quickly", "badly", "well",
+        "early", "late",
+    )
+
+    /** "an F1 race like this before": the thing was named just before "like this". */
+    private val NAMED_THEN_LIKE = Regex("""\b(?:a|an|the)\s+[\p{L}\p{N}-]+(?:\s+[\p{L}\p{N}-]+){0,2}\s+like\s+$""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Where a sentence-case label before a colon ends, when the label names
+     * something: a capitalized word after the first, or a model code like
+     * "F1" or "718" ("Porsche 718 Boxster prototype drive: This electric
+     * roadster is real", "F1 in Qatar: You can tell this track…"). A quoted
+     * opening is somebody's words, not a label. Know News export, 2026-11-30.
+     */
+    private fun namingLabelEnd(headline: String): Int {
+        val colon = headline.indexOf(':')
+        if (colon < 2 || colon > 70) return -1
+        val label = headline.substring(0, colon).trim()
+        if (label.first() in "'‘\"“") return -1
+        val words = label.split(WHITESPACE)
+        if (words.size > 8) return -1
+        val names = words.drop(1).any { it.firstOrNull()?.isUpperCase() == true } || words.any { LETTER_DIGIT.containsMatchIn(it) }
+        return if (names) colon else -1
+    }
+    private val LETTER_DIGIT = Regex("""\p{L}\d|\d\p{L}|^\d{3,}$""")
+
     private fun unnamedDemonstrative(headline: String, articleType: ArticleType? = null): List<MatchResult> {
         if (labelledOpinion(headline, articleType).isNotEmpty()) return emptyList()
         // Rule pack 30: "Île Seguin: This tiny island just outside Paris…" names it first.
         val namedBeforeColon = NAME_THEN_COLON.find(headline)?.range?.last ?: -1
         val quoted = QUOTED_SPEECH.findAll(headline).map { it.range }.toList()
         val titleCase = isTitleCase(headline)
+        val labelEnd = if (titleCase) -1 else namingLabelEnd(headline)
         return DEMONSTRATIVE_PHRASE.findAll(headline).mapNotNull { m ->
             val words = m.groupValues[1].trim().split(WHITESPACE)
             val norm = words.map { it.lowercase().trimEnd('.', ',', ';', ':', '?', '!').removeSuffix("'s") }
@@ -828,6 +947,9 @@ internal object Signals {
             when {
                 m.range.first > namedBeforeColon && namedBeforeColon >= 0 && m.range.first - namedBeforeColon <= 2 -> null
                 phraseLength == 0 || norm.first() in NOT_A_HIDDEN_REFERENT -> null
+                phraseLength == 1 && norm.first() in DEGREE_WORDS && (words.size == 1 || words[0].last() in ".,;:?!") -> null
+                NAMED_THEN_LIKE.containsMatchIn(headline.substring(0, m.range.first)) -> null
+                labelEnd >= 0 && m.range.first > labelEnd -> null
                 midSentenceCapital -> null
                 namedInside -> null
                 norm.take(phraseLength).any { it in TIME_WORDS } -> null
@@ -1355,6 +1477,7 @@ internal object Signals {
             """^\W*(?:[^:?]{0,40}:\s*)?(?:Is|Are|Has|Have|Does|Do|Did|Can|Could|Will|Was)\s+[^?]{3,80}?\b(?:really|finally|actually|ever|already|slowly|secretly)\b[^?]*\?|""" +
             """\bHas\s+the\s+(?:next|end|age|era)\b[^?]*\b(?:begun|arrived|come|started)\?|""" +
             """(?<=[.!]\s)What\s+(?:does|do|did)\s+[^?]{3,40}?\b(?:really|actually)\b[^?]*\?|""" +
+            """(?<=[.!]\s)What(?:['’]s|\s+is)\s+the\s+(?:reality|truth|real\s+story)\?\s*$|""" +
             """\bIs\s+(?:this|it|that)\s+the\s+(?:end|death|beginning\s+of\s+the\s+end)\s+of\b|""" +
             """\bHow\s+long\s+(?:until|before)\b[^?]*\?|\b\p{L}+,\s+who\s+needs\s+(?:them|it)\?|^\W*(?:Beyond|Goodbye)\s+[\p{L} ]{3,30}\?""",
         RegexOption.IGNORE_CASE,
@@ -1414,7 +1537,7 @@ internal object Signals {
         """\b(?:fans|players|gamers|viewers|people|shoppers|users|owners|customers|parents|mums|drivers|commenters|redditors|tiktokers|followers|the\s+internet|internet|social\s+media|everyone|fanbase)""" +
             """(?:\s+(?:are|is|were|have|has|left|all|just|now|still|already|only\s+just|seriously|really|finally|clearly|quickly|not|aren'?t|can'?t|cannot|won'?t|have\s+been|are\s+being|being|getting|got|continue\s+to))*\s+""" +
             """(?:saying|says?|said|think|thinks|thought|convinced|believe|reacts?|reacting|divided|split|torn|fum(?:e|es|ing)|furious|outraged|angry|mad|upset|livid|up\s+in\s+arms|""" +
-            """unhappy|happy|unimpressed|disappointed|frustrated|worried|confused|baffled|shocked|stunned|horrified|emotional|""" +
+            """unhappy|happy|unimpressed|pissed(?:\s+off)?|disappointed|frustrated|worried|confused|baffled|shocked|stunned|horrified|emotional|""" +
             """slam(?:s|ming)?|blast(?:s|ing)?|roast(?:s|ing)?|mock(?:s|ing)?|call(?:s|ing)?\s+(?:out|for|it|him|her|them|this)|brand(?:s|ing)?|""" +
             """thrilled|delighted|loving|loves?|hyped|excited|obsessed|impressed|celebrat\w*|rejoic\w*|hat(?:e|es|ing)|""" +
             """want(?:s|ed)?|demand(?:s|ing)?|beg(?:s|ging)?|petition\w*|spot(?:s|ted)?|notic(?:e|es|ed)|discover(?:s|ed)?|reali[sz](?:e|es|ed|ing)|think\s+they'?ve\s+found|""" +
@@ -1432,6 +1555,10 @@ internal object Signals {
         // "Final Fantasy 14 fans"), a year ("Celebrity Traitors 2026 fans") or a price ("£12 top shoppers call…").
         Regex("""(?<![£${'$'}€\w.,])(?:\d{1,3}(?:[,\s]\d{3})+|(?!(?:19|20)\d\d\b)\d{3,}|\d+(?:\.\d+)?\s*(?:k|m|million|thousand|billion))\s+(?:\w+\s+)?$CROWD_NOUNS\b""", RegexOption.IGNORE_CASE),
         Regex("""\b(?:over|more\s+than|nearly|almost|about|around|some)\s+(?:half|a\s+third|a\s+quarter|\d+\s*%|\d+\s+per\s*cent)\s+of\b""", RegexOption.IGNORE_CASE),
+        // A bare share is a count too: "30% of polled GTA 6 players want…".
+        Regex("""\b\d+(?:\.\d+)?\s*(?:%|per\s*cent)\s+of\b""", RegexOption.IGNORE_CASE),
+        // The speaker closes the headline: "…people think about…, Citizen Sleeper creator says".
+        Regex("""\b(?i:$CROWD_NOUNS)\b.*,\s+(?=[^,]*\p{Lu})[^,]{2,60}\s(?i:says|said|claims|warns|admits)\.?$"""),
         // A named person makes the claim: "Einhorn says younger people…", "…rich people are leaving, says … Jim Ratcliffe".
         Regex("""\b[A-Z][\w.'-]+\s+(?:says?|said|admits?|warns?|claims?|tells?|told|telling|argues?|thinks|insists?)\b.*\b(?i:$CROWD_NOUNS)\b"""),
         Regex("""\b(?i:$CROWD_NOUNS)\b.*,\s*(?i:says?|said|admits?|warns?|claims?)\s+[\w\s'-]*[A-Z]"""),
@@ -1439,6 +1566,10 @@ internal object Signals {
         // People in the story state a fact ("Florida parents say their baby…"), unless a quoted reaction follows.
         // Shoppers and customers are left out: "Dusk shoppers say…" is an affiliate line flagged since codebook v6.
         Regex("""\b(?:people|parents|mums|dads|families|residents)\s+(?:say|says|said)\s+(?!['"])""", RegexOption.IGNORE_CASE),
+        // Workers named by their job: "ambulance drivers say Israeli checkpoints are dangerous".
+        Regex("""\b(?:ambulance|truck|lorry|bus|taxi|cab|delivery|train|tram|aid|rickshaw)\s+drivers\s+(?:say|says|said)\s+(?!['"])""", RegexOption.IGNORE_CASE),
+        // Fans celebrating a result is the event itself: "Senegal fans celebrate AFCON legal victory".
+        Regex("""\bfans\s+celebrat\w*\s+(?:[\p{L}'’-]+\s+){0,3}(?:win|wins|victory|title|trophy|promotion|triumph|championship|cup|qualification)\b""", RegexOption.IGNORE_CASE),
         Regex("""\b(?:say|says|said|bid)\s+(?:farewell|goodbye)\b""", RegexOption.IGNORE_CASE),
         // Someone in the story said it, in a leading quote: "'People are scared of her'", "'People Were Livid' Rockstar co-founder…".
         Regex("""^['"][^'"]*\b(?:people|fans|everyone|players)\b[^'"]*['"]""", RegexOption.IGNORE_CASE),
@@ -1449,7 +1580,9 @@ internal object Signals {
         Regex("""\b(?:than|what)\s+(?:most\s+)?(?:fans|players|people|gamers)\s+(?:reali[sz]e|think|know)""", RegexOption.IGNORE_CASE),
         Regex("""\b(?:my|our)\s+(?:fans|players|parents|viewers|followers|customers)\b""", RegexOption.IGNORE_CASE),
         // A study, poll or report is the source (study_as_proof judges those), and so is a bug report.
-        Regex("""\b(?:survey|poll|study|research|report)\b|\b(?:users|players|owners|customers)\s+(?:are\s+)?report(?:s|ing|ed)?\b""", RegexOption.IGNORE_CASE),
+        Regex("""\b(?:survey|poll|polled|study|research|report)\b|\b(?:users|players|owners|customers)\s+(?:are\s+)?report(?:s|ing|ed)?\b""", RegexOption.IGNORE_CASE),
+        // A bug the crowd found: "PC gamers notice Nvidia's drivers hammering their SSDs".
+        Regex("""\b(?:users|players|gamers|owners|customers)\s+(?:notice[sd]?|spot(?:ted)?|discover(?:ed)?)\b.*\b(?:bugs?|glitch\w*|crash\w*|errors?|drivers?|firmware|patch|update|SSDs?|battery|overheat\w*)\b""", RegexOption.IGNORE_CASE),
     )
 
     private fun crowdUncounted(headline: String, match: MatchResult): Boolean =
@@ -1498,7 +1631,7 @@ internal object Signals {
         """\bgrift(?:ing|er|ers)\b|\billegals\b|\b(?-i:Big\s+[A-Z]\p{L}+)\s+cartel\b|\boverrated\b|\bsex\s+pest\b|\bpaedo\b|\bscumbag\b|""" +
             """\b(?:tech\s+)?oligarchs\b|\bclunker\b|\bhorrendous\b|\banti-science\b|\bslop\b|\boverlords\b|\buseless\s+\p{L}+|""" +
             """\bradical\s+left(?:ist)?\b|\bscapegoats?\b|\bfloundering\b|\bagenda\s+obsession\b|\bpropaganda\s+(?:trip|stunt|machine)\b|""" +
-            """\bthugs?\b|\bcareer\s+criminals?\b|\bSoros-(?:linked|backed|funded)\b|\bgaslighting\b""",
+            """\bthugs?\b(?!-)|\bcareer\s+criminals?\b|\bSoros-(?:linked|backed|funded)\b|\bgaslighting\b""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -1521,7 +1654,7 @@ internal object Signals {
      * ("Horror film", "Horror fans") is left alone.
      */
     private val HORROR_LEAD = Regex(
-        """^\W*Horrors?\s+(?!film|movie|story|stories|novel|game|show|series|genre|fans?|icon|legend|writer|director|author|actor|actress|star|classic|comedy|remake|franchise|sequel|anthology|podcast|festival|season)\p{L}+""",
+        """^\W*Horrors?\s+(?!film|movie|story|stories|novel|game|show|series|genre|box\s+office|fans?|icon|legend|writer|director|author|actor|actress|star|classic|comedy|remake|franchise|sequel|anthology|podcast|festival|season)\p{L}+""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -1605,12 +1738,14 @@ internal object Signals {
      * "I'm a spine doctor. Here's 1 thing I'd never do", "The #1 habit to
      * break", "…, but there's a catch", "The answer might surprise you",
      * "for one big reason", "Makes big announcement", "if you hear this",
+     * "comes with a catch", "— with an asterisk" (Know News export, 2026-11-30),
      * "reveals which…", "Warning to anyone with…".
      */
     private val TEASE_FORMULA = Regex(
         """^\W*I['’]m\s+an?\s+[\p{L} -]{2,40}[.:]\s+(?:Here['’]s|This\s+Is)\s+(?:the\s+)?(?:\d+|No\.\s*\d+|One|#1)?\s*Things?\b|""" +
             """^\W*(?:The\s+)?(?:#1|No\.\s*1|One|Number\s+One)\s+(?!of\b)(?:[\p{L}-]+\s+){0,3}(?:Habit|Ingredient|Thing|Trick|Food|Mistake|Way|Tip|Rule|Reason|Drink|Exercise|Item|Change)s?\b|""" +
             """\bno\s+one(?:['’]s|\s+is)\s+talking\s+about\b|\bno\s+one\s+(?:expected|saw\s+coming)\b|\byou['’]ve\s+(?:probably\s+)?never\s+heard\s+of\b|\bbut\s+there(?:['’]s|\s+is)\s+a\s+catch\b|""" +
+            """\bcomes?\s+with\s+(?:a|one)\s+(?:big\s+|major\s+|huge\s+|hidden\s+)?catch\b|[—–-]\s*(?:but\s+)?with\s+an?\s+(?:big\s+|huge\s+|major\s+)?asterisk\s*[.!]?$|""" +
             """\bthe\s+answer\s+(?:might|may|will)\s+surprise\s+you\b|\bthe\s+(?:surprising|shocking|unexpected)\s+answer\b|\?\s+Hint\s*:|\bhave\s+an\s+answer\s*\.?$|""" +
             """\bfor\s+one\s+(?:big|simple|surprising|key|major)\s+reason\b|\bhas\s+something\s+to\s+say\s+about\b|""" +
             """\b(?:makes|announces?|unveils?|approves?|lands)\s+(?:a\s+)?(?:big|major|huge|massive|surprising|rare|blunt|heartbreaking|shocking|bold|historic|dramatic|sweeping)\s+(?:new\s+)?(?:announcement|comments?|admission|confession|revelation|change|shift|decision|move|job)\b|""" +
@@ -1646,7 +1781,7 @@ internal object Signals {
 
     /** Adjectives that sell a secret. Size words (big, major, key, new) are left out: plain news uses them. */
     private const val INTRIGUE_WORDS =
-        """(?:surprising(?:ly\s+\p{L}+)?|unexpected|shocking|stunning|astonishing|controversial|special|secret|grim|devastating|heartbreaking|heart-aching|wild|bizarre|strange|morbid|scathing|brutal|troubling|unfortunate|head-turning|foul|eerie|harsh|awkward|uncomfortable|genius|unusual|mysterious|offensive|NSFW|hilarious|cryptic|bold|damning|concerning|galling|alarming|worrying|disturbing|incredible|remarkable|extraordinary|startling|sneaky|little-known|simple)"""
+        """(?:surprising(?:ly\s+\p{L}+)?|unexpected|shocking|stunning|astonishing|controversial|special|secret|grim|devastating|heartbreaking|heart-aching|wild|bizarre|strange|morbid|scathing|brutal|troubling|unfortunate|head-turning|foul|eerie|harsh|awkward|uncomfortable|genius|unusual|mysterious|offensive|NSFW|hilarious|cryptic|bold|damning|concerning|galling|alarming|worrying|disturbing|incredible|remarkable|extraordinary|startling|sneaky|little-known|simple|mind-bending|mind-blowing|jaw-dropping)"""
 
     /** General nouns that name a slot without filling it. */
     private const val SLOT_NOUNS =
@@ -1671,11 +1806,20 @@ internal object Signals {
      * counts its own steps ("How to Whiten Sheets With 2 Ingredients") is service.
      */
     private val COUNTED_SLOT = Regex(
-        """(?<![\p{L}\p{N}-])(?<!\bno\s)(?:one|1|#1|No\.\s?1|number\s+one|a\s+single)\s+['"]?(?:[\p{L}'-]+\s+){0,2}['"]?\s*(?:$SLOT_NOUNS|words?|characters?|types?|ways?|items?|foods?|drinks?|demographics?|generations?|pieces?\s+of\s+(?:\p{L}+\s+)?advice|lines?|phrases?|steps?|exceptions?|catch|features?|conditions?)\b|""" +
+        """(?<![\p{L}\p{N}-])(?<!\bno\s)(?:one|1|#1|No\.\s?1|number\s+one|a\s+single)\s+['"]?(?:[\p{L}'-]+\s+){0,2}['"]?\s*(?:$SLOT_NOUNS|words?|characters?|types?|ways?|items?|foods?|drinks?|demographics?|generations?|pieces?\s+of\s+(?:\p{L}+\s+)?advice|lines?|phrases?|steps?|exceptions?|catch|features?|conditions?|flaws?|gripes?|downsides?|drawbacks?)\b|""" +
             """(?<![\p{L}\p{N}.$£€-])(?:two|three|four|five|six|seven|eight|nine|ten|\d{1,2})[- ](?:simple\s+|little\s+|short\s+|magic\s+)?(?:words?|sentences?|ingredients?)\b""",
         RegexOption.IGNORE_CASE,
     )
     private val HOW_TO_LEAD = Regex("""^\W*How\s+to\b""", RegexOption.IGNORE_CASE)
+
+    /**
+     * A speaker's claim set against its opposite gives the answer: "Andrey
+     * Zvyagintsev believes filmmakers know what the audience wants, not
+     * executives" (Know News export, 2026-11-30). Only the closing-dash form.
+     */
+    private fun negatedGuessNotAContrast(headline: String, match: MatchResult): Boolean =
+        !(match.value.trimStart().startsWith("-") && BELIEF_VERB.containsMatchIn(headline.substring(0, match.range.first)))
+    private val BELIEF_VERB = Regex("""\b(?:believes?|thinks?|argues?|insists?|says?|said|claims?)\b""", RegexOption.IGNORE_CASE)
 
     /** A guess ruled out in place of the answer: "but Not the One You Think", "and it's not Greenland or Iran", "- not salt". */
     private val NEGATED_GUESS = Regex(
@@ -1725,6 +1869,17 @@ internal object Signals {
     /** A fond description owned by the subject, closing the headline in place of the name: "Microsoft shuts down its beloved maker space" (The Garage; edge case 2026-10-f02b). */
     private val FOND_POSSESSIVE = Regex(
         """\b(?:its|his|her|their)\s+(?:beloved|iconic|popular|much-loved|famous|legendary|flagship|cherished)\s+(?:[\w-]+\s+){0,2}[\w-]+$""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    /**
+     * Two words then a format word is a title: "His Popular Dailies Workshop
+     * Series" (Know News export, 2026-11-30).
+     */
+    private fun fondPossessiveUnnamed(headline: String, match: MatchResult): Boolean =
+        !NAMED_FORMAT_TAIL.containsMatchIn(match.value)
+    private val NAMED_FORMAT_TAIL = Regex(
+        """\s[\w-]+\s+[\w-]+\s+(?:series|workshop|podcast|festival|show|tour|programme|program|column|newsletter|awards?|prize)$""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -1908,7 +2063,7 @@ internal object Signals {
             slotKept(headline, match) && !(STATEMENT_SLOT.containsMatchIn(match.value) && NEWS_GIVEN_FIRST.containsMatchIn(headline.substring(0, match.range.first)))
         },
         "counted_slot" to regexMatcher(COUNTED_SLOT) { headline, match -> slotKept(headline, match) && !HOW_TO_LEAD.containsMatchIn(headline) },
-        "negated_guess" to regexMatcher(NEGATED_GUESS),
+        "negated_guess" to regexMatcher(NEGATED_GUESS, ::negatedGuessNotAContrast),
         "reaction_what" to regexMatcher(REACTION_WHAT),
         "fond_descriptor" to regexMatcher(FOND_DESCRIPTOR, ::announcedAnswerKept),
         "pointed_person" to regexMatcher(POINTED_PERSON),
@@ -1924,7 +2079,7 @@ internal object Signals {
         "unnamed_poll" to contextGatedMatcher(UNNAMED_POLL) { !namesStudySource(it) },
         "unspoken_quotes" to regexMatcher(UNSPOKEN_QUOTES),
         "named_secret" to regexMatcher(NAMED_SECRET),
-        "fond_possessive" to regexMatcher(FOND_POSSESSIVE),
+        "fond_possessive" to regexMatcher(FOND_POSSESSIVE, ::fondPossessiveUnnamed),
         "verbal_demolition" to regexMatcher(VERBAL_DEMOLITION),
         "same_answer" to regexMatcher(SAME_ANSWER),
         "what_clause" to regexMatcher(WHAT_CLAUSE),
@@ -1985,6 +2140,7 @@ internal object Signals {
         "tell_all_why_hook" to regexMatcher(TELL_ALL_WHY_HOOK, ::announcedAnswerKept),
         "withheld_statement" to SignalMatcher { headline, _ -> withheldStatement(headline) },
         "speculative_financial_cataphora" to regexMatcher(SPECULATIVE_FINANCIAL_CATAPHORA),
+        "unowned_guess" to SignalMatcher { headline, context -> unownedGuess(headline, context.articleType) },
         "trailing_rhetorical_question" to SignalMatcher { headline, _ -> trailingRhetoricalQuestion(headline) },
         "broadsheet_feature_why" to regexMatcher(BROADSHEET_FEATURE_WHY),
         "imperative_reaction_hook" to SignalMatcher { headline, _ -> imperativeReactionHook(headline) },
@@ -2124,6 +2280,7 @@ internal object Signals {
     private fun dramaticScareQuote(headline: String): List<MatchResult> {
         val dramatic = scareQuotes(headline).filter { DRAMATIC_CLAIM.containsMatchIn(it.groupValues[1]) }
         if (dramatic.isEmpty() || PRESS_REVIEW.containsMatchIn(headline) || quoteSpeakerNamed(headline)) return emptyList()
+        if (!isTitleCase(headline) && SPEAKER_THEN_COLON.containsMatchIn(headline)) return emptyList()
         // Rule pack 30: an authority in the headline (police, a court, prosecutors) or an
         // interviewee ("Holocaust survivor on 'very dangerous' AfD win") named before the quote is
         // whose words they are; "…'bomb plot' by calling police" names nobody behind it.
@@ -2150,6 +2307,9 @@ internal object Signals {
         RegexOption.IGNORE_CASE,
     )
 
+    /** Two to four capitalized words, a nickname allowed, then a colon: an interview's speaker (Know News export, 2026-11-30). A byline in capitals is the writer, so it does not count. */
+    private val SPEAKER_THEN_COLON = Regex("""^\W*\p{Lu}\p{Ll}[\p{L}'’.-]*(?:\s+['‘"“]?\p{Lu}\p{Ll}[\p{L}'’.-]*['’"”]?){1,3}\s*:""")
+
     private val LEADING_QUOTE_FOLLOWER = Regex("""^\s*[:\-–—]""")
 
     /** A press-review label, under which every quotation is another paper's headline. */
@@ -2168,15 +2328,16 @@ internal object Signals {
      * labeled sets and the codebook's examples.
      */
     private val DRAMATIC_CLAIM = Regex(
-        """\b(?:""" +
+        // Know News export, 2026-11-30: not the second half of a coinage ("'genre-chaotic'").
+        """(?<!\p{L}-)\b(?:""" +
             """fraud(?:ulent|ster)?|scam(?:s|mer)?|corrupt(?:ion)?|cover-?up|li(?:e|es|ar)|sham|propaganda|rigged|hoax|fake|""" +
             """treason|traitors?|betrayal|sleaz(?:e|y)|pervert|predator|pa?edophile|groomer|bull(?:y|ies)|""" +
             """racis(?:t|m)|misogyn(?:y|ist)|homophob(?:ic|ia)|transphob(?:ic|ia)|antisemit(?:ic|ism)|islamophob(?:ic|ia)|""" +
             """bigot(?:ed|ry)?|fascis(?:t|m)|nazis?|thugs?|evil|depraved|deranged|unhinged|extremis(?:t|m)|far-(?:right|left)|""" +
             """woke|invasion|invaders?|illegals|terror(?:ist)?|genocide|massacre|bloodbath|""" +
             """endemic|epidemic|crisis|catastroph(?:e|ic)|disast(?:er|rous)|chaos|chaotic|meltdown|""" +
-            """horror|horrific|toxic|sinister|shocking|appalling|disgust(?:ing)?|disgrace(?:ful)?|scandal(?:ous)?|""" +
-            """outrage(?:ous)?|fury|furious|rage|humiliat(?:ing|ion)|insane|reckless|tribute""" +
+            """horror(?!\s+(?:adventure|games?|films?|movies?|series|titles?|stor(?:y|ies)|shows?|novels?|genre|comedy|rpg|shooter))|horrific|toxic|sinister|shocking|appalling|disgust(?:ing)?|disgrace(?:ful)?|scandal(?:ous)?|""" +
+            """outrage(?:ous)?|fury|furious|rage|humiliat(?:ing|ion)|reckless|tribute""" +
             """)\b""",
         RegexOption.IGNORE_CASE,
     )

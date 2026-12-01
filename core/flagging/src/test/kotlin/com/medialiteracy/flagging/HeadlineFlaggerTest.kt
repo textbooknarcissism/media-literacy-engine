@@ -19,15 +19,37 @@ class HeadlineFlaggerTest {
     private val flagger = HeadlineFlagger(RulePackLoader.loadDefault())
 
     @Test
-    fun `a single hedge word is never flagged`() {
-        val result = flagger.flag("Rates could fall in the autumn")
+    fun `a hedge credited to someone is never flagged`() {
+        val result = flagger.flag("Rates could fall in the autumn, the Bank of England says")
         assertEquals(FlagLevel.NONE, result.level)
         assertTrue(result.hits.isEmpty(), "nothing should be reported below the quiet threshold")
     }
 
     @Test
+    fun `a guess nobody owns is flagged as speculation (codebook 16)`() {
+        val result = flagger.flag("Rates could fall in the autumn")
+        assertEquals(FlagLevel.SUBTLE, result.level)
+        assertEquals("signal:unowned_guess", result.hits.single().ruleId)
+        for (fair in listOf(
+            "Energy bills could rise again next year, regulator says",
+            "Former Venezuelan president Nicolás Maduro could face new torture charges",
+            "Scattered showers may develop across the Midlands by evening",
+            "Could Labour win the next election?",
+            "Prices rose in May as inflation bit",
+            "Theresa May attacks Sunak over Rwanda plan",
+            "Police could only watch as protesters stormed the building",
+            "5 ways states could expand voting access after Democrats' election gains",
+            "I might finally have gone too far with a GTA 5 mod",
+        )) assertEquals(FlagLevel.NONE, flagger.flag(fair).level, fair)
+
+        // A guess carrying an early-science claim is early science alone.
+        val science = flagger.flag("Scientists discover miracle cure that could end ageing")
+        assertEquals(listOf("science_overhype"), science.hits.map { it.category.id })
+    }
+
+    @Test
     fun `inspect keeps the hits that flag hides, and agrees on level and score`() {
-        val headline = "Rates could fall in the autumn"
+        val headline = "Rates could fall in the autumn, the Bank of England says"
         val inspected = flagger.inspect(headline)
         val flagged = flagger.flag(headline)
         assertEquals(FlagLevel.NONE, inspected.level)

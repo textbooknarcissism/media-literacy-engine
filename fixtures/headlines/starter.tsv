@@ -31,9 +31,11 @@ NONE	Nobel Prize in Physics awarded to three researchers
 
 # Legitimate uncertainty. Honest reporting hedges, and must not be punished
 # for it. Each of these has exactly one soft signal and should stay silent.
+# Since codebook 16 a guess nobody owns is speculation ("Rates might fall…"):
+# the hedge is fair, but the headline holds back whose guess it is.
 NONE	Storms may bring flooding to the south coast on May 3
 NONE	NASA says the launch window could open on Tuesday
-NONE	Rates might fall again before the end of the year
+SUBTLE	Rates might fall again before the end of the year
 SUBTLE	The vote could go either way, analysts say
 NONE	Talks are set to resume on Thursday
 

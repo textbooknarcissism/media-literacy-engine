@@ -1,4 +1,4 @@
-# The ten techniques
+# The eleven techniques
 
 Plain-language reference for what the Media Literacy Engine detects. The working version (the
 actual words and numbers) is in
@@ -101,12 +101,31 @@ The British press barely uses "slams". It uses "fury", "backlash" and "swipe".
 Version 1 had only the American vocabulary and scored zero in 482 headlines.
 
 ## 3. Speculative framing
-Presents something unconfirmed as though it were news.
+Presents a guess as the news.
 
-could, may, might, set to, poised to, expected to, on the brink of, tipped to.
+**A guess nobody owns** (since rule pack 43, codebook 16). The outlet's own
+"could", "may" or "might" carries the news, and the headline names nobody as
+the one guessing: "California suit against OpenAI could be a roadmap for other
+states". It gets a gentle flag and the question "Whose guess is this, and what
+is it based on?". The hedge is honest wording; what the headline holds back is
+whose guess it is and what it rests on.
 
-Weighted very low (0.35) and **switched off entirely** when the headline states
-its own scope. Honest reporting hedges constantly and is right to.
+Left alone: a guess credited to anyone (a speaker, an institution, a study or
+report, "…, regulator says", "Fears…"), signed opinion, first person,
+questions, quotations, weather forecasts, a legal next step ("could face new
+charges"), permission and advice, a past "could" ("could only watch"), idioms,
+the month and names ("Devil May Cry"), "5 ways states could…", and a clause
+that only gives the stakes of a plain event ("Early voting begins in elections
+that could flip control of Congress"). A guess carrying an early-science claim
+is science overhype alone.
+
+**A dramatic outcome on any other hedge:** set to, poised to, expected to, on
+the brink of, tipped to. A lone hedge word of this kind is weighted very low
+(0.35); a dramatic phrase ("on the brink of", "could be poised to") flags.
+
+All of it is **switched off entirely** when the headline states its own scope
+("…in mice", "…in early trials"). Honest reporting hedges constantly and is
+right to; the flag is about the missing owner of the guess, not the hedge.
 
 ## 4. Vague sourcing
 Borrows authority from people nobody can check. Split by how checkable the

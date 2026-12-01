@@ -2,18 +2,19 @@
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-blue.svg)](https://kotlinlang.org)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/Version-1.3.1-informational.svg)
+![Version](https://img.shields.io/badge/Version-1.5.0-informational.svg)
 ![Network calls](https://img.shields.io/badge/Network%20Calls-None-lightgrey.svg)
 
 MLE reads a news headline and points at the words that are working on you. It names the technique, marks the exact characters, and gives the reader one question to ask before they click.
 
 ```
 These 3 Tech Stocks Could Be Poised To Surge Next Week
-^^^^^^^^^^^^^^^^^^^          ^^^^^^^^^^^^^^^
-Withheld detail              Speculation
-"Which things is it          "Who says it could happen,
-talking about, and does      and on what evidence?"
-the headline name them?"
+^^^^^^^^^^^^^^^^^^^ ^^^^^^^^^^^^^^^^^^
+Withheld detail     Speculation
+"Which things is it "Who says it could happen,
+talking about, and  and on what evidence?"
+does the headline
+name them?"
 ```
 
 It is a Kotlin library made of fixed rules. There is no model inside it, it makes no network calls, and the same headline always gets the same answer, so every flag can be traced to the rule that produced it.
@@ -68,7 +69,7 @@ Eleven techniques. Each has a name a reader can remember and a question they can
 | :--- | :--- | :--- |
 | Alarmist framing | Uses frightening words without saying who is at risk or how likely it is. | Does it say who is actually at risk, and how likely it is? |
 | Conflict framing | Describes a disagreement in the language of a fight. | Did anyone actually attack anyone, or did they just disagree? |
-| Speculation | Reports something that could, may or might happen as if it were news. | Who says it could happen, and on what evidence? |
+| Speculation | Puts a guess forward as the news ("could", "may", "might") without saying whose guess it is. | Who says it could happen, and on what evidence? |
 | Vague sourcing | Leans on "sources say" or "experts warn" with nobody to check. | Who, specifically, is saying this? |
 | Study as proof | Uses "study finds" or "poll shows" as proof, without saying whose study it is or what else it found. | What did the study measure, and does the story show what else it found? |
 | Withheld detail | Holds back the one fact that would let you skip the article. | What has been left out, and could it have been said here? |
@@ -127,7 +128,7 @@ This project gets better when people disagree with it. In rough order of how muc
 
 ## Use it in your app
 
-Version 1.2.0 is not on Maven Central yet. What each version contains, and what an app has to change when it upgrades, is in [CHANGELOG.md](CHANGELOG.md). Build it into your local Maven repository:
+Version 1.5.0 is not on Maven Central yet. What each version contains, and what an app has to change when it upgrades, is in [CHANGELOG.md](CHANGELOG.md). Build it into your local Maven repository:
 
 ```bash
 ./gradlew publishToMavenLocal
@@ -142,7 +143,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.medialiteracy:engine:1.2.0")
+    implementation("com.medialiteracy:engine:1.5.0")
 }
 ```
 
@@ -167,10 +168,10 @@ if (result.isFlagged) {
     println(result.level)                          // SUBTLE or PROMINENT
     for (hit in result.hits) {
         println(hit.category.displayName)          // "Speculation"
-        println(hit.matchedText)                   // "Poised To Surge"
-        println(hit.range)                         // 29..43, the characters to underline
+        println(hit.matchedText)                   // "Could Be Poised To"
+        println(hit.range)                         // 20..37, the characters to underline
         println(hit.askYourself)                   // the question to show the reader
-        println(hit.ruleId)                        // "term:poised to surge"
+        println(hit.ruleId)                        // "term:could be poised to"
     }
 }
 ```
@@ -218,7 +219,7 @@ Many headlines tease something their own feed summary then states plainly. `flag
 
 ## How well it works
 
-The numbers are published so you can judge it for yourself. They come from `./gradlew :tools:benchmark:run`, and the full report is [docs/benchmark-results.md](docs/benchmark-results.md). These are for rule pack 40.
+The numbers are published so you can judge it for yourself. They come from `./gradlew :tools:benchmark:run`, and the full report is [docs/benchmark-results.md](docs/benchmark-results.md). These are for rule pack 44.
 
 The main measure is a monthly review. A person reads up to 50 headlines MLE flagged in that month's news and answers two questions about each. The target is 90% yes on both.
 
@@ -227,9 +228,9 @@ The main measure is a monthly review. A person reads up to 50 headlines MLE flag
 | October 2026 (33 headlines) | 28/33 (84.8%) | 23/33 (69.7%) |
 | November 2026 (30 headlines) | 28/30 (93.3%) | 28/30 (93.3%) |
 
-The second measure is how often it leaves honest headlines alone, counted on headlines the rules were never tuned on. The target is 97.5%. It currently leaves alone 1,226 of 1,263 (97.1%), which is short of the target.
+The second measure is how often it leaves honest headlines alone, counted on headlines the rules were never tuned on. The target is 97.5%. It currently leaves alone 1,215 of 1,250 (97.2%), which is short of the target.
 
-The third number is reported but is not a goal: of the clickbait in those same sets, it catches 115 of 286 (40.2%). In November a person also looked at 50 headlines it had left alone and called 23 of them an obvious miss.
+The third number is reported but is not a goal: of the clickbait in those same sets, it catches 132 of 299 (44.1%). In November a person also looked at 50 headlines it had left alone and called 23 of them an obvious miss.
 
 Read these with care. The sets are small, so one or two headlines move a rate by several points. The test headlines were labeled against the project's own [codebook](docs/benchmark/codebook.md): a language model drafted the labels without seeing the engine's answer, and a person spot-checks them blind. How that works, and where it is weak, is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md) and [docs/benchmark/review-process.md](docs/benchmark/review-process.md). The reasoning behind each line the codebook draws is in [docs/positions.md](docs/positions.md).
 

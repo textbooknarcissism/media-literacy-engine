@@ -1,6 +1,6 @@
 # Headline labeling codebook
 
-**Version 15**, 2026-11-21. This is the current rulebook. The teaching standard (rule 7) is frozen: changing it needs a new version and a §7 entry saying why. What changed in each version, and why, is in §7. The reasoning and evidence behind each rule are in [`docs/positions.md`](../positions.md).
+**Version 16**, 2026-11-30. This is the current rulebook. The teaching standard (rule 7) is frozen: changing it needs a new version and a §7 entry saying why. What changed in each version, and why, is in §7. The reasoning and evidence behind each rule are in [`docs/positions.md`](../positions.md).
 
 Read the whole document before labeling. Apply the decision rules in §3 before the technique definitions in §4. Rule 7, the teaching bar, decides every row the others leave open: a tie goes to `NONE`.
 
@@ -18,7 +18,7 @@ For each row, one line: `id<TAB>LEVEL<TAB>techniques`.
 
 | Level | Meaning |
 | :--- | :--- |
-| `NONE` | No technique in the outlet's own words, or only the hedging and attribution careful reporting uses (a lone "could", "may", "says", or "warns" from a named source). When you are torn between `NONE` and a technique, choose `NONE` (rule 7). |
+| `NONE` | No technique in the outlet's own words, or only the hedging and attribution careful reporting uses (a "could", "may", "says" or "warns" credited to a named source). When you are torn between `NONE` and a technique, choose `NONE` (rule 7). |
 | `SUBTLE` | One clear technique. |
 | `PROMINENT` | Two or more distinct techniques in the same headline (always, whatever each one scores alone), or one used at full force ("You won't believe…", "Horror as…", a headline that is nothing but a tease). |
 
@@ -40,7 +40,7 @@ For each row, one line: `id<TAB>LEVEL<TAB>techniques`.
 
 7. **The teaching bar (version 10).** MLE flags a headline to show a reader a technique clearly, not to catch every one. Label a technique only when it is plain on a first reading and a reasonable reader could not argue the headline is fair. When you are torn between `NONE` and a technique, choose `NONE`. Four readings tried in version 9 are not grounds for a flag on their own:
    - a thesis stated in a news, analysis or feature headline ("Europe is caught in the middle");
-   - the outlet's own "could", "may" or "set to" carrying the news ("Rail strike could cost the economy billions");
+   - the outlet's own "set to" carrying the news ("Rail strike set to cost the economy billions"); since version 16 the outlet's own "could", "may" or "might" with nobody named as the one guessing is `speculative_hedge` (§4), not a reading this rule spares;
    - a question about how something stands or will turn out ("Can Labour end rough sleeping?");
    - an unease word over something still to come ("Unease as factory closure looms").
 
@@ -114,9 +114,12 @@ Not:
 - a feature about a trend the piece reports ("How people are making new friends as adults"), first person ("My parents are…"), and shopping copy ("Fans won't want to miss this merch").
 
 ### `speculative_hedge`: Speculation
-An unconfirmed dramatic outcome presented as the news, carried by a hedge: "could spark…", "set to…", "on the brink of…", where the hedge is what turns a non-event into a headline.
+A guess presented as the news. Two forms:
+- **A guess nobody owns** (version 16). The outlet's own "could", "may" or "might" carries the news, and the headline names nobody as the one guessing: "Fighting Fire With Fire Could Save Giant Sequoias", "Britons could be automatically enrolled into social care savings scheme", "Neanderthals may have used prehistoric glue as an ancient antibiotic", "California suit against OpenAI could be a roadmap for other states", "What the blue wave could mean for California's economy", "What a 194-year-old tortoise could teach humans about living longer". A government's or company's possible move is a guess too ("California may gut state net neutrality law…"). The hedge itself is honest; what the headline holds back is whose guess it is and what it rests on. A modest guess counts as much as a dramatic one.
+- **An unconfirmed dramatic outcome** carried by any other hedge: "set to…", "on the brink of…", where the hedge is what turns a non-event into a headline.
+
 Research source: misleading implicature, where the headline lets the reader infer more than it states (Scott, 2023).
-Not: an ordinary forecast from a named institution; a hedge the headline scopes honestly ("…in early trials").
+Not: a guess the headline credits to someone named or identified, such as a speaker, an institution, an analyst or firm, or a named study, trial, poll or report ("Energy bills could rise again next year, regulator says", "Probiotics May Protect From Signs of Early Cognitive Decline, Clinical Trial Finds"; an unnamed study is judged under `study_as_proof`, and a guess credited to unnamed people, "experts warn", "sources say" or "Fears X could…", under `vague_sourcing` alone); a "could" that introduces quoted words ("chaos could 'last into tomorrow'"), which belong to whoever is quoted (rule 1); a "could" in a clause that only describes the stakes or purpose of a plain event the headline reports ("Early voting begins in elections that could flip control of Congress", "…commits 5% of shares to a fund that could address AI job disruption"); a counterfactual "could have" ("How X could have gotten LSU kicked out"); a guess in the first person ("I might finally have gone too far…"), which the writer owns; a weather forecast ("Scattered showers may develop across the Midlands by evening"), which is a forecaster's job, not the outlet's guess; "N ways X could…", a list of options; a legal next step for a person or company ("Former president could face new torture charges", "may be deported", "could be fined"); permission, ability or advice ("students may now apply", "you may want to"); a past or negated "could" ("could only watch", "could not stop"); an idiom ("Only X could make…"); the month, a name or a title ("Devil May Cry"); the word inside a quotation (rule 1); a question (judged as a question: `loaded_question`, rules 5 and 7); a signed column, review or letter, where the named writer is the one guessing (rule 2); a hedge the headline scopes honestly ("…in early trials", "…in mice"). When the guess is a big health or technology claim and the work is early, label `science_overhype` alone.
 
 ### `urgency_pressure`: Manufactured urgency
 Time pressure or shouting the story does not need: "BREAKING:" on a story that is not breaking, "act now", "last chance", several exclamation marks, words in capitals for emphasis ("MORE hikes").
@@ -162,7 +165,8 @@ Written for this codebook; none comes from the labeling set.
 | The minister's U-turn has changed everything | news | `SUBTLE` `opinion_as_fact` (sweeping verdict) |
 | Council suspiciously quiet on budget gap | news | `SUBTLE` `opinion_as_fact` (insinuation) |
 | Chancellor unveils growth plan. It does not go well. | news | `SUBTLE` `manufactured_rage` (mockery) |
-| Rail strike could cost the economy billions | news | `NONE` `-` (rule 7: a lone hedge, not blatant) |
+| Rail strike could cost the economy billions | news | `SUBTLE` `speculative_hedge` (version 16: a guess nobody owns) |
+| Rail strike could cost the economy billions, CBI says | news | `NONE` `-` (the guess is credited to a named body) |
 | How are the unions shaping up for the next round of talks? | analysis | `NONE` `-` (rule 7: an open question, not a cliffhanger) |
 | Union boss says he has a plan to end the strike | news | `NONE` `-` (rule 7: a reader could fairly say the plan is the story) |
 | Unease in market town as factory closure looms | news | `NONE` `-` (rule 7: a mood described, not alarm) |
@@ -182,6 +186,7 @@ Written for this codebook; none comes from the labeling set.
 
 ## 7. Changes
 
+- **Version 16 (2026-11-30).** The outlet's own "could", "may" or "might" carrying the news, with nobody named as the one guessing, is `speculative_hedge` ("a guess nobody owns"), and rule 7 no longer spares it. This partly reverses version 10 for one reading. Version 10 was right that the hedge is honest wording; the trick is elsewhere, in holding back whose guess it is and what it rests on. That is the "holds back" half of the project's clickbait test. The line comes from the reviewer's two Know News exports (2026-11-22 and 2026-11-30), where 13 such headlines were marked as misses. Three versions were measured on the practice rows (every hedge, a hedge with a big claim or a "your", and a hedge nobody owns), and only the last matched all 13. The reviewer then wanted three of four honest-article examples flagged. The fourth, a possible criminal charge, became the legal next-step exception. A guess credited to a named speaker, institution, study or report stays `NONE`, as does a signed column. The version 12 rule that an honest hedge keeps a science headline out of `science_overhype` still holds, but a science "may" that nobody owns is now `speculative_hedge`. Labeled rows with a hedge were relabeled blind under this version (two passes, adjudicated).
 - **Version 15 (2026-11-21).** A crowd of unknown size reported as the news is a technique of its own, `social_scraping` ("Social scraping"): "Fans are furious", "People are just realizing", "The internet reacts". The line was drawn from a page of 41 crowd headlines on 2026-11-21, each marked trick, gentle note or fair, and checked on gaming, tech, lifestyle and TV outlets, including headlines from before the GTA 6 launch. Rule 3 no longer calls mild crowd displeasure ("viewers issue same complaint") `NONE`: the reaction of an uncounted crowd is the technique, mild or not. The crowd phrases in `vague_sourcing` ("people are saying", "shoppers say", "fans brand") move here. A counted crowd, a named speaker, specific people stating a fact, a study or poll and a bug report stay out (§4).
 - **Version 14 (2026-11-18).** Question headlines that read as opinion, speculation or provocation are a different move from opinion stated as fact: the question states nothing, and the claim rides inside it. A new technique, `loaded_question` ("Loaded question"), takes the version 7 leading question out of `opinion_as_fact` and names what it covers: a verdict, a scare, insinuation or sarcasm, a nudge after a statement, and a hook aimed at the reader. The line was drawn from a reading of 42 question headlines on 2026-11-18, each marked trick, gentle note or fair. A plain or open question stays `NONE` (rules 5 and 7). A plain question that holds back a short answer the headline could have given ("Why are two college football teams playing at Wembley on Saturday?") was raised at the same time and is not decided: rule 5 is unchanged.
 - **Version 13 (2026-11-17).** Headlines that say "study shows" or "research suggests" usually quote the study in the story, but pick the data that fits the writer's line, so "who ran it?" was the wrong question. A new technique, `study_as_proof` ("Study as proof"), takes the unnamed study, survey, poll and data cases out of `vague_sourcing`, with the same boundaries (version 12's stand-down when the article names who did it still holds). It changes which technique a row names, not whether it is flagged or at what level.

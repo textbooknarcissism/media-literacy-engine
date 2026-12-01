@@ -96,6 +96,12 @@ val HEADLINE_DATASETS = listOf(
         "1,165 headlines readers spoiled on r/savedyouaclick (2025-01 to 2026-10), labeled under codebook v7. Clickbait only, so it measures catching, never false flags. Rule material, never evidence", tuningOnly = true,
     ),
     HeadlineDataset(
+        "sealed-2026-11-30", "fixtures/sealed/sealed-2026-11-30.tsv", HeadlineFormat.BROADSHEET, 2026, "project",
+        "Headlines published 2026-11-23 to 2026-11-30, labeled under codebook version 15 by two independent blind passes and a separate adjudicator; sealed at rule pack 42. " +
+            "No rule writer has seen them. Scored once, as held-out totals, on the unseal day, on rule pack 42, the pack it was sealed at: codebook 16 changed what a lone \"could\" means, so later packs do not match these labels",
+        fresh = true, sealedUntil = LocalDate.of(2026, 12, 28),
+    ),
+    HeadlineDataset(
         "chakraborty-legacy", "fixtures/headlines/external-clickbait-chakraborty.tsv", HeadlineFormat.LEGACY, 2016,
         "see file header", "Chakraborty et al., Stop Clickbait, ASONAM 2016", legacyEvidence = true,
     ),

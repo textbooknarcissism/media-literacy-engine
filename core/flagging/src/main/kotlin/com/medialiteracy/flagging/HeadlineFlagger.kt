@@ -172,8 +172,14 @@ class HeadlineFlagger(
                     .thenByDescending { it.second.weight }
             )
 
+        // A guess nobody owns that carries an early-science claim is early
+        // science alone (codebook 16, §4 speculative_hedge): "Scientists
+        // discover miracle cure that could end ageing" is one technique.
+        val earlyScience = candidates.any { it.first.category == Category.OVERHYPE }
+
         for ((rule, found) in candidates) {
             if (claimed.any { it.overlaps(found.match.range) }) continue
+            if (earlyScience && found.ruleId == "signal:unowned_guess") continue
             claimed += found.match.range
             hits += PatternHit(
                 category = rule.category,

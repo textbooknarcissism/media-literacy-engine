@@ -4,7 +4,7 @@ How the labels are made and how MLE is measured. Results are generated, not writ
 
 | File | What |
 | :--- | :--- |
-| [codebook.md](codebook.md) | The labeling standard, version 13. Changes only in numbered versions. Section 7 lists every change and why. |
+| [codebook.md](codebook.md) | The labeling standard, version 16. Changes only in numbered versions. Section 7 lists every change and why. |
 | [review-process.md](review-process.md) | How labels are made and checked. |
 | [flag-review/](flag-review/) | The monthly flag review, MLE's main measure: one folder per month with the sample, the reviewer's answers and the report. |
 | [spot-check-2026-10/](spot-check-2026-10/) | A blind 200-row spot-check of the labels, done by a person who never saw the model's label. It led to codebook version 8. |

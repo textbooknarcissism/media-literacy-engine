@@ -2,78 +2,78 @@
     "datasets": {
         "beats-2026": {
             "leftAloneTune": {
-                "correct": 216,
-                "total": 221
+                "correct": 211,
+                "total": 212
             },
             "leftAloneHeldout": {
-                "correct": 73,
-                "total": 76
+                "correct": 72,
+                "total": 75
             },
             "caughtHeldout": {
-                "correct": 5,
-                "total": 21
+                "correct": 7,
+                "total": 22
             }
         },
         "broadsheet-2026": {
             "leftAloneTune": {
-                "correct": 306,
-                "total": 315
+                "correct": 313,
+                "total": 313
             },
             "leftAloneHeldout": {
-                "correct": 140,
-                "total": 142
+                "correct": 139,
+                "total": 141
             },
             "caughtHeldout": {
-                "correct": 4,
-                "total": 25
+                "correct": 5,
+                "total": 26
             }
         },
         "context-2026": {
             "leftAloneTune": {
-                "correct": 208,
-                "total": 211
+                "correct": 206,
+                "total": 207
             },
             "leftAloneHeldout": {
-                "correct": 89,
+                "correct": 88,
                 "total": 92
             },
             "caughtHeldout": {
-                "correct": 11,
+                "correct": 12,
                 "total": 28
             }
         },
         "week-2026-10-19": {
             "leftAloneTune": {
-                "correct": 202,
-                "total": 204
+                "correct": 200,
+                "total": 201
             },
             "leftAloneHeldout": {
-                "correct": 65,
-                "total": 67
+                "correct": 64,
+                "total": 65
             },
             "caughtHeldout": {
-                "correct": 9,
-                "total": 33
+                "correct": 13,
+                "total": 35
             }
         },
         "harvested": {
             "leftAloneTune": {
-                "correct": 2002,
-                "total": 2023
+                "correct": 1976,
+                "total": 1985
             },
             "leftAloneHeldout": {
-                "correct": 849,
-                "total": 876
+                "correct": 842,
+                "total": 867
             },
             "caughtHeldout": {
-                "correct": 72,
-                "total": 164
+                "correct": 81,
+                "total": 173
             }
         },
         "starter": {
             "leftAloneTune": {
-                "correct": 23,
-                "total": 23
+                "correct": 22,
+                "total": 22
             },
             "leftAloneHeldout": {
                 "correct": 10,
@@ -582,6 +582,7 @@
         "trick you should",
         "true identity",
         "turning against visitors",
+        "tussle over",
         "ugly clash",
         "uncover",
         "uncovered",

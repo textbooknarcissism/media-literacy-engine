@@ -86,7 +86,7 @@ class ConstructionsTest {
             "Cars torched in third night of riots",
             "E. coli outbreak sickening dozens across three states",
             "Chef offers pasta masterclass at food festival",
-            "Court ruling could have chilling effect on free speech",
+            "Court ruling could have chilling effect on free speech, lawyers say",
             "Fast & Furious 11 arrives in cinemas on 4 April",
         )) {
             assertFalse(flagger.flag(headline).isFlagged, headline)
