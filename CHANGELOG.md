@@ -16,7 +16,7 @@ Work that is finished but not yet released sits under **Unreleased** at the top.
 
 ## Unreleased
 
-Nothing yet.
+Tooling only, no verdict changes. `node tools/check.mjs` now fails when a doc states the wrong version, rule pack or codebook (the README, roadmap, positions and benchmark pages), and a new test checks that the README examples print exactly what the engine prints. The README no longer has a "Use it in your app" section (install steps and code samples); the library is unchanged.
 
 ## 1.5.0 (2026-11-30)
 

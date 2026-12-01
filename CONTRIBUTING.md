@@ -42,7 +42,6 @@ You need JDK 17. `tools/check.mjs` also needs Node.js. Everything else runs thro
 | `./gradlew :tools:rule-eval:run --args="fixtures/headlines/harvested.tsv --fail-on-fp"` | Rule accuracy on the harvested set, with the even-handedness report. |
 | `./gradlew :core:flagging:checkRulePack` | Lints the rule pack. |
 | `./gradlew suite` | The four tools in order (harvest, fuzz, rule accuracy, benchmark). The harvest reports on live feeds and writes nothing. |
-| `./gradlew publishToMavenLocal` | Publishes the library to your local Maven repository. |
 
 Where things are:
 

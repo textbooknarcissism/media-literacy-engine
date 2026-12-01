@@ -16,7 +16,11 @@ dependencies {
     testImplementation(kotlin("test"))
 }
 
-tasks.test { useJUnitPlatform() }
+tasks.test {
+    useJUnitPlatform()
+    // ReadmeExamplesTest checks the README's examples against the engine.
+    inputs.file(rootProject.file("README.md")).withPropertyName("readme")
+}
 
 publishing {
     publications {
