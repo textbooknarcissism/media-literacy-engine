@@ -1,5 +1,5 @@
 {
- "purpose": "Owner blind spot-check, codebook v7: 20 labelled NONE and 20 labelled flagged tuning rows per evidence set. Model labels are read from fixtures at labelsCommit, never stored here, so the owner is not anchored.",
+ "purpose": "Blind spot-check by a person, codebook v7: 20 labeled NONE and 20 labeled flagged tuning rows per evidence set. Model labels are read from fixtures at labelsCommit, never stored here, so the reviewer is not anchored.",
  "seed": 20261019,
  "codebook": 7,
  "rulePack": 30,

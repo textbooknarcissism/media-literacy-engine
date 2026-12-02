@@ -202,7 +202,7 @@ There are no rules for particular outlets. The same rule file (`rulepack-v1.json
 
 A model can give different answers to the same headline on different runs, costs battery and time, and cannot guarantee why it highlighted a particular word. Fixed rules give the same answer every time and every flag can be traced to the rule behind it.
 
-Language models are used in development only (decided 2026-10-19). They label headlines against the codebook without seeing the engine's answer, and they point at the words that carry each technique. Those words are turned into rule families, and each family must pass a check against the tuning rows before it ships. The benchmark labels were drafted the same way and are tested by a person's blind spot-checks ([review process](benchmark/review-process.md)). In October 2026 a bake-off tried small open-source models as flaggers and found none accurate enough ([model bake-off](benchmark/model-bakeoff-2026-10.md)).
+Since 2026-10-19, language models are used in development only. They label headlines against the codebook without seeing the engine's answer, and they point at the words that carry each technique. Those words are turned into rule families, and each family must pass a check against the tuning rows before it ships. The benchmark labels were drafted the same way and are tested by a person's blind spot-checks ([review process](benchmark/review-process.md)). In October 2026 a bake-off tried small open-source models as flaggers and found none accurate enough ([model bake-off](benchmark/model-bakeoff-2026-10.md)).
 
 **It misses a lot of clickbait. Isn't that a failure?**
 

@@ -1026,7 +1026,7 @@ class RealWorldPatternsTest {
     @Test
     fun `every hit names the rule that fired and what it added`() {
         // The match receipt: an inspection view can name the rule, and a
-        // "did we flag this correctly?" answer can point straight at it.
+        // "is this flag right?" answer can point straight at it.
         val exchange = flagger.flag("Lily Allen responds to David Harbour's comments about her album")
         val rage = exchange.hits.single { it.category == Category.RAGE }
         assertEquals("signal:staged_exchange", rage.ruleId)
@@ -1087,7 +1087,7 @@ class RealWorldPatternsTest {
 
     @Test
     fun `a question carrying its own claim is a loaded question`() {
-        // Codebook v14, from the owner's question page (2026-11-18).
+        // Codebook v14, from a reviewer's question page (2026-11-18).
         for (loaded in listOf(
             "Is it time for the club chairman to resign after a third relegation?",
             "Was the minister right to call striking nurses 'greedy'?",

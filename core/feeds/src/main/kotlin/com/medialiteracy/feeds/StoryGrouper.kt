@@ -179,7 +179,7 @@ object StoryGrouper {
      * Two articles published far apart are not the same story, however much
      * wording they share. A missing date is treated as "might be": dropping an
      * article because its feed left the date out would lose real groups, and a
-     * wrong date is the feed's mistake to make, not ours to punish.
+     * wrong date is the feed's mistake, not the grouper's to punish.
      */
     private fun withinWindow(a: Instant?, b: Instant?, window: Duration): Boolean {
         if (a == null || b == null) return true

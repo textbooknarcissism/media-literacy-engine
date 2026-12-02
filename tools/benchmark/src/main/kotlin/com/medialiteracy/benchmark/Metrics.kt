@@ -14,7 +14,7 @@ data class Rate(val correct: Int, val total: Int) {
     /**
      * The 95% Wilson score interval: the range the true rate plausibly lies in,
      * given how few headlines were counted. Wilson rather than the textbook
-     * p ± 1.96·se because most of our sets are small and many rates sit near
+     * p ± 1.96·se because most of the sets are small and many rates sit near
      * 0% or 100%, where the textbook interval runs past the ends.
      */
     fun interval(): ClosedFloatingPointRange<Double> {

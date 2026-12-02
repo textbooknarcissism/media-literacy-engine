@@ -13,7 +13,7 @@ MLE is a teaching tool, not a filter ([position 17](positions.md#17-mle-is-a-tea
 | Catch rate, held-out, pooled | 132/299 (44.1%) | none; reported as information |
 | Miss check: headlines left alone called an obvious miss (November 2026) | 23/50 | none; reported as information |
 
-Current release: codebook version 16, rule pack 44 (`1.5.0`). Rule pack 43 began flagging a guess nobody owns as Speculation ([position 22](positions.md#22-a-guess-nobody-owns-is-speculation)). Rule packs ship monthly with the flag review.
+Current release: codebook version 16, rule pack 44 (`1.5.1`). Rule pack 43 began flagging a guess nobody owns as Speculation ([position 22](positions.md#22-a-guess-nobody-owns-is-speculation)). Rule packs ship monthly with the flag review.
 
 ## Near term
 

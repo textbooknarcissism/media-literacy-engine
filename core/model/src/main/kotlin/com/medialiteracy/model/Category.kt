@@ -126,8 +126,7 @@ enum class Category(
     ),
 
     /**
-     * Split from [OPINION] in rule pack 39 (codebook 14), at the owner's
-     * request: a question states nothing, so "is this a fact or a view?" is
+     * Split from [OPINION] in rule pack 39 (codebook 14): a question states nothing, so "is this a fact or a view?" is
      * the wrong check. The move is a claim, verdict or worry carried inside a
      * question, so the outlet can say it only asked. The check hands the
      * reader the claim back as a statement.

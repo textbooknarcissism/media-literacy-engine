@@ -5,7 +5,7 @@ import com.medialiteracy.flagging.SummaryContextResolver
 import java.io.File
 import java.time.LocalDate
 
-/** A feed whose origin tells us the article type. */
+/** A feed whose origin gives away the article type. */
 data class TypedFeed(val outlet: String, val articleType: String, val typeSource: String, val url: String)
 
 data class IntakeRow(

@@ -13,8 +13,8 @@
 // baseline need the gate; a change to core/model runs every test.
 //
 // The full Gradle log goes to build/check-<level>.log and only the result,
-// failures and the gate verdict are printed, so a run costs a session a few
-// lines rather than the whole log. The gate writes its report to
+// failures and the gate verdict are printed, so a run prints a few lines
+// rather than the whole log. The gate writes its report to
 // build/benchmark-results.md; docs/benchmark-results.md is only regenerated
 // on purpose, with the external datasets downloaded.
 

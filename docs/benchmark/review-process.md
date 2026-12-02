@@ -48,8 +48,8 @@ Agreement between a model and the engine is not evidence that both are right: th
    - `story_suggestion`: a suggested level and techniques, with the rule it rests on. It is a suggestion; the reviewer decides.
 
    If the article can't be found or read, it writes `not found` and suggests nothing.
-3. **The reviewer decides.** The reviewer keeps or changes each label in `owner_level` and `owner_techniques`, and may add an `owner_note`. Where the story changed the call, the note says what fact changed it.
-4. **Apply.** The reviewer's final labels go into the dataset with labeler `owner`. Each change is logged with its reason in the audit for that set, and the dataset header's counts are updated.
+3. **The reviewer decides.** The reviewer keeps or changes each label in `reviewer_level` and `reviewer_techniques`, and may add a `reviewer_note`. Where the story changed the call, the note says what fact changed it.
+4. **Apply.** The reviewer's final labels go into the dataset with labeler `reviewer`. Each change is logged with its reason in the audit for that set, and the dataset header's counts are updated.
 5. **Codebook.** A row where the reviewer's reading departs from the codebook text is listed in the audit as input to the next codebook version. It is not reverted to the text.
 
 ## What the story may and may not do

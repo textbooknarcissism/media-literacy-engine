@@ -36,9 +36,9 @@ import kotlin.random.Random
  * That is the entire point of the tool, so if you change the display code,
  * keep it that way.
  *
- * It never writes to `harvested.tsv`. Answers go to their own file. The
- * worklog records a session where re-running the harvester overwrote the
- * reviewed fixture, and that must not be possible from here.
+ * It never writes to `harvested.tsv`. Answers go to their own file. Re-running
+ * the harvester once overwrote the reviewed fixture, and that must not be
+ * possible from here.
  */
 
 private const val CORPUS = "fixtures/headlines/harvested.tsv"

@@ -16,7 +16,13 @@ Work that is finished but not yet released sits under **Unreleased** at the top.
 
 ## Unreleased
 
-Tooling only, no verdict changes. `node tools/check.mjs` now fails when a doc states the wrong version, rule pack or codebook (the README, roadmap, positions and benchmark pages), and a new test checks that the README examples print exactly what the engine prints. The README no longer has a "Use it in your app" section (install steps and code samples); the library is unchanged.
+Nothing yet.
+
+## 1.5.1 (2026-12-02)
+
+Rule pack 44, codebook 16. Both unchanged, and no verdict changes. Wording in code comments, test notes and dataset notes is tidied, and a row a person labeled now names its labeler `reviewer`. The spot-check answers are renamed to `docs/benchmark/spot-check-2026-10/reviewer-labels.json`. `node tools/check.mjs` now fails when a doc states the wrong version, rule pack or codebook, and a new test checks that the README examples print exactly what the engine prints. The README screenshots show the current Know News screens, and the README no longer has a "Use it in your app" section; the library is unchanged.
+
+**For apps.** Nothing to handle. Every headline gets the same verdict as in 1.5.0.
 
 ## 1.5.0 (2026-11-30)
 

@@ -8,8 +8,8 @@ import kotlin.test.assertTrue
 import kotlin.test.fail
 
 /**
- * Edge cases decided in the monthly flag review (resources/edge-cases.tsv):
- * headlines they reviewed, with the outcome they decided. A `fixed` case must
+ * Edge cases from the monthly flag review (resources/edge-cases.tsv):
+ * headlines a reviewer read, with the outcome for each. A `fixed` case must
  * pass, so a later rule pack cannot quietly undo a decision; an `open` case is
  * a known gap, reported here and in the flag review until a rule closes it.
  */
@@ -80,6 +80,6 @@ class EdgeCasesTest {
                 !case.fixed -> println("Edge case ${case.id} still open: ${wrong.joinToString("; ")}. ${case.note}")
             }
         }
-        if (broken.isNotEmpty()) fail("Owner-decided edge cases broken:\n" + broken.joinToString("\n"))
+        if (broken.isNotEmpty()) fail("Edge cases broken:\n" + broken.joinToString("\n"))
     }
 }

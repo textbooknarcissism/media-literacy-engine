@@ -333,7 +333,7 @@ MLE uses the first two and not the third.
 - Elsewhere the rules match one Webis-Clickbait-22 post ("STOCKS DO NOTHING: Here's what you need to know") and one `harvested` headline labeled `SUBTLE` before the rule existed ("Earl Spencer's bombshell new Princess Diana book could tear the Royal Family apart. Here's what you need to know"). They match no headline labeled `NONE` in `broadsheet-2026`, `beats-2026` or `harvested`.
 - An honest test needs fresh headlines harvested after 2026-10-13.
 
-**Not adopted.** Two other constructions from the same session were left out. A verdict like "Zack Polanski has disappointed his party" is already `opinion_as_fact` under version 4 and needs no new rule (the term "has disappointed" matches that one headline). A named speaker's paradox ("Steven Pinker: 'Something that's arbitrary can be highly rational'") is a cryptic line that promises nothing, which is `NONE`.
+**Not adopted.** Two other constructions from the same review were left out. A verdict like "Zack Polanski has disappointed his party" is already `opinion_as_fact` under version 4 and needs no new rule (the term "has disappointed" matches that one headline). A named speaker's paradox ("Steven Pinker: 'Something that's arbitrary can be highly rational'") is a cryptic line that promises nothing, which is `NONE`.
 
 **Status.** Decided 2026-10-13 (codebook version 5). Implemented in `Signals.kt` and `rulepack-v1.json`.
 

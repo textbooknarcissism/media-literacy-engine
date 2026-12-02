@@ -1,14 +1,10 @@
 # Blind spot-check, 2026-10-19
 
-> The scoring script this report was made with (`tools/spotcheck`) was removed on 2026-10-23. It is not in this repository.
-
 ## What was done
 
-A person labeled 200 tuning rows blind on a private page: 20 labeled `NONE` and 20 labeled flagged, from each of `broadsheet-2026`, `beats-2026`, `context-2026`, `week-2026-10-19` and `harvested` (seed 20261019; `sample.json`). They never saw the model label. The answers are in `owner-labels.json`. They were scored with:
+A person labeled 200 tuning rows blind on a separate review page: 20 labeled `NONE` and 20 labeled flagged, from each of `broadsheet-2026`, `beats-2026`, `context-2026`, `week-2026-10-19` and `harvested` (seed 20261019; `sample.json`). They never saw the model label. The answers are in `reviewer-labels.json`. The script that scored them is no longer part of the project.
 
-    node tools/spotcheck/score.mjs build/spotcheck/key.json docs/benchmark/spot-check-2026-10/owner-labels.json build/spotcheck/items.json
-
-The model labels compared are the version 7 labels after the full re-label (fixtures at commit `68d9cfd`, rule pack 30).
+The model labels compared are the version 7 labels after the full re-label (rule pack 30).
 
 ## Agreement (flagged or not)
 

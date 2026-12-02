@@ -203,8 +203,8 @@ object FlagReview {
     /**
      * Each sampled story the harvest cached, as plain text (the opening
      * [STORY_TEXT_CHARS] characters), in build/flag-review/YYYY-MM/stories/fNN.txt.
-     * Reading these instead of whole web pages costs a session a fraction of
-     * the tokens when the reviewer's notes need checking against the story.
+     * These are much quicker to read than whole web pages when the reviewer's
+     * notes need checking against the story.
      */
     private fun stories(month: String): Int {
         val sampleFile = File(dir(month), "sample.json")

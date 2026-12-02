@@ -1485,7 +1485,7 @@ internal object Signals {
 
     /**
      * Codebook v14 loaded question: a question whose premise carries the
-     * claim, read off the owner's question page (2026-11-18). Sarcasm ("What
+     * claim, read off a reviewer's question page (2026-11-18). Sarcasm ("What
      * could possibly go wrong?"), a verdict on a person ("Was X right to…?",
      * "Is it time for X to quit?"), a scare aimed at the reader ("Is fast
      * charging killing your battery?", ". Is your backup ready?"), a closing
