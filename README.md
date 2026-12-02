@@ -95,14 +95,14 @@ CON-Text highlights the flagged words in a headline. Tapping one opens the techn
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/images/know-news-con-text.png" alt="CON-Text settings in Know News: a switch to flag headlines, an example headline with 'fires back' highlighted as Conflict framing, and settings for techniques, topics and flag style" width="260"></td>
+    <td width="33%"><img src="docs/images/know-news-con-text.png" alt="CON-Text settings in Know News: a short note on what CON-Text does, a switch to flag headlines, an example headline with 'fires back' highlighted as Conflict framing, and settings for techniques (11 of 11 on), topics and flag style" width="260"></td>
     <td width="33%"><img src="docs/images/know-news-techniques.png" alt="The Techniques screen, grouped as Strong feelings, Guesswork and sourcing, and Made to make you click, each technique with its own switch" width="260"></td>
-    <td width="33%"><img src="docs/images/know-news-technique-feed.png" alt="The Alarmist framing screen: what the technique is, an example, and flagged headlines from the reader's own feed" width="260"></td>
+    <td width="33%"><img src="docs/images/know-news-technique-feed.png" alt="The Speculation screen: what the technique is, an example, and headlines from the reader's own feed with 'may' and 'could' flagged" width="260"></td>
   </tr>
   <tr>
     <td valign="top"><b>CON-Text in Know News.</b> MLE runs on the phone. Flags can be switched off, and stories are never hidden or rewritten.</td>
-    <td valign="top"><b>The techniques</b>, in the groups readers see, each with its own switch. The ninth, Opinion as fact, is just below.</td>
-    <td valign="top"><b>One technique, with real headlines from the reader's feed.</b> "Your change" and "your flag" mark corrections the reader made; they stay on the device.</td>
+    <td valign="top"><b>The techniques</b>, in the groups readers see, each with its own switch. The fourth group, Opinion written as news (Opinion as fact and Loaded question), is just below.</td>
+    <td valign="top"><b>One technique, with real headlines from the reader's feed.</b> Readers can change or remove any flag, and those changes stay on the device.</td>
   </tr>
 </table>
 
