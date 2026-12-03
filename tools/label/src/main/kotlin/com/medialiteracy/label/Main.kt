@@ -8,7 +8,7 @@ import kotlin.math.sqrt
 import kotlin.random.Random
 
 /**
- * Asks a person to label headlines, without letting them see any existing
+ * Asks a reviewer to label headlines, without letting them see any existing
  * answer.
  *
  * Run it with:  ./gradlew :tools:label:run
@@ -17,7 +17,7 @@ import kotlin.random.Random
  * ## Why this exists
  *
  * Every accuracy number this project has ever reported is scored against
- * `harvested.tsv`, and those labels were not produced by a person. The
+ * `harvested.tsv`, and those labels were not produced by a reviewer. The
  * harvester writes each new row pre-filled with **the detector's own guess**
  * (see `tools/feed-harvest`), and the review pass that cleared the REVIEW
  * markers was done by an AI that could see that guess while working.
@@ -29,7 +29,7 @@ import kotlin.random.Random
  * correct over 482 rows nobody had read.
  *
  * This tool exists to put a real number on how far those labels sit from the
- * judgment of the person who owns the product. It shows a headline and its
+ * judgment of a reviewer. It shows a headline and its
  * source. It does not show the stored label, the detector's verdict, the
  * score, or which group the headline was drawn from: **the detector's opinion
  * is computed in here, but it is never printed before an answer is given.**
@@ -477,10 +477,10 @@ private fun percent(part: Int, whole: Int) =
 
 /**
  * Reviews headlines in [corpusPath] that are currently marked REVIEW, presenting
- * them to a human blind (without the detector's guess).
+ * them to a reviewer blind (without the detector's guess).
  *
- * When the person selects a label, the row in [corpusPath] is updated in place
- * with the human verdict and the REVIEW marker is removed. Progress is written
+ * When the reviewer selects a label, the row in [corpusPath] is updated in place
+ * with the reviewer's verdict and the REVIEW marker is removed. Progress is written
  * to disk after every single response so quitting at any point preserves work.
  */
 private fun reviewBacklog(corpusPath: String = CORPUS) {
@@ -602,7 +602,7 @@ private fun typeColumns(line: String): String {
  * Promotes human-reviewed rows from [intakePath] into [goldPath].
  *
  * Keeps [goldPath] pristine by only importing rows where the REVIEW marker has
- * been removed by a person. Makes an automated timestamped backup before touching gold.
+ * been removed by a reviewer. Makes an automated timestamped backup before touching gold.
  */
 private fun promoteToGold(
     intakePath: String = "fixtures/headlines/harvested-live-intake.tsv",

@@ -32,7 +32,7 @@ import java.time.Duration
  * from sites nobody picked to flatter the detector, can do that.
  *
  * It adds to fixtures/headlines/harvested.tsv, with the detector's own guess as
- * the label for anything new. Those guesses are a starting point for a human to
+ * the label for anything new. Those guesses are a starting point for a reviewer to
  * correct, never a substitute for it. Scoring the rules against their own output
  * would be meaningless.
  *
@@ -636,13 +636,13 @@ private fun evenHandednessCheck(rows: List<Row>) {
  *
  * This used to overwrite the file. That made running the harvester twice
  * actively destructive: the second run would wipe both the previous day's
- * headlines and any labeling a person had done in between, which is the only
+ * headlines and any labeling a reviewer had done in between, which is the only
  * expensive part of the whole exercise. Since the plan is to run this daily for
  * a week or two, that had to change before the first extra run.
  *
  * Existing rows are copied through **exactly as they are**, including their
  * label and their REVIEW marker. A headline already in the file is never
- * re-judged by the detector, because a human may have overruled it.
+ * re-judged by the detector, because a reviewer may have overruled it.
  */
 private val BLOCKED_DOMAINS = setOf(
     "theatlantic.com",
