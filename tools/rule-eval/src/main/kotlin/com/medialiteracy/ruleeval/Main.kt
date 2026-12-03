@@ -19,7 +19,7 @@ import java.io.File
  * detector guessed when they were harvested, so scoring against them only ever
  * proves the rules agree with themselves. Before this was enforced, the tool
  * reported "100% correct, 0 wrongly flagged" over 482 headlines of which zero
- * had been looked at by a person, including several the detector plainly got
+ * had been looked at by a reviewer, including several the detector plainly got
  * wrong.
  */
 fun main(args: Array<String>) {

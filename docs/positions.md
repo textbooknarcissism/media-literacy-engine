@@ -16,7 +16,7 @@ Each position below cites three kinds of evidence:
 - **Clickbait coverage:** how often the rule fires on Webis-Clickbait-22 tuning posts, every one of which its authors labeled clickbait. This is an outside check on whether a construction belongs to clickbait as others recognize it.
 - **Clean-headline rate:** how often the rule fires on 2026 tuning headlines labeled `NONE` (harvested and broadsheet-2026), compared with those labeled flagged.
 
-Read the last of these honestly. The 2026 labels were applied under this codebook, by a single model reviewer for harvested and by two model annotators with adjudication for broadsheet-2026. Agreement between the rules and those labels shows the rules do what the codebook says; it is not independent proof that the codebook is right. A beat-stratified evidence set now exists (`beats-2026`); a person's spot-check of its labels is the next step.
+Read the last of these honestly. The 2026 labels were applied under this codebook, by a single model reviewer for harvested and by two model annotators with adjudication for broadsheet-2026. Agreement between the rules and those labels shows the rules do what the codebook says; it is not independent proof that the codebook is right. A beat-stratified evidence set now exists (`beats-2026`); a reviewer's spot-check of its labels is the next step.
 
 Held-out rows are never counted here, so these figures cannot be used to tune against the honest test.
 
@@ -286,7 +286,7 @@ MLE uses the first two and not the third.
 | `urgency_pressure` | Several pressure devices together: capitals, a deadline, "act now". | One capitalized word or one deadline. |
 | `science_overhype` | A cure, reversal or breakthrough claimed from mice, cells or a simulation. | A big claim with the stage missing, without the cure language. |
 
-**Why.** Strength tells the reader how hard a headline is working on them. A headline can work harder in two ways: by stacking techniques, or by pushing one technique to its extreme. Counting covers the first; this table covers the second. It has to be per technique because the techniques escalate differently:
+**Why.** Strength tells the reader how strongly a headline uses its techniques. A headline can be stronger in two ways: by stacking techniques, or by pushing one technique to its extreme. Counting covers the first; this table covers the second. It has to be per technique because the techniques escalate differently:
 - a tease escalates by hiding more, until even the subject is gone;
 - alarm escalates by turning from the event to the reader;
 - conflict escalates by making someone's humiliation the story.
@@ -353,9 +353,9 @@ Each pattern is its own signal, so its name rides on the hit (`signal:leading_qu
 
 ### 15. The blind spot-check (codebook version 8, rule pack 31)
 
-**The position.** A person acts as the project's reference reader. Where that reader's blind judgment and the codebook disagree systematically, the codebook moves; where they disagree on single calls, it does not.
+**The position.** A reviewer acts as the project's reference reader. Where that reader's blind judgment and the codebook disagree systematically, the codebook moves; where they disagree on single calls, it does not.
 
-**Evidence.** A person labeled 200 tuning rows blind ([report](benchmark/spot-check-2026-10/report.md)). Agreement with the version 7 labels was 148/200 (74%), κ 0.48, and the reviewer flagged more (33 against 19). Most disagreements sat on four rules, and reworking them became codebook version 8:
+**Evidence.** A reviewer labeled 200 tuning rows blind ([report](benchmark/spot-check-2026-10/report.md)). Agreement with the version 7 labels was 148/200 (74%), κ 0.48, and the reviewer flagged more (33 against 19). Most disagreements sat on four rules, and reworking them became codebook version 8:
 - a fear word next to a harm the headline states is description;
 - quotes around alleged conduct are shorthand for "alleged";
 - labeled opinion stays exempt, and an unsigned verdict counts;
@@ -390,7 +390,7 @@ Two experiments added learned word weights to the rules. On version 8 labels the
 | Success | Share blocked | When it speaks, it is right and it teaches |
 
 **What counts as working.**
-- **The monthly flag review**, the main measure: a person reads up to 50 headlines MLE flagged that month, as a reader would see them, and answers two questions. Is this a clear case? Would the highlight and question help a reader stop and think? The target is at least 90% yes on each.
+- **The monthly flag review**, the main measure: a reviewer reads up to 50 headlines MLE flagged that month, as a reader would see them, and answers two questions. Is this a clear case? Would the highlight and question help a reader stop and think? The target is at least 90% yes on each.
 - **Honest headlines left alone:** at least 97.5% of held-out rows pooled and 96% in every set.
 - **Precision per technique:** when MLE names a technique, how often it is right; it leads each set in the benchmark report.
 - **Catch rate** is published with its interval for honesty. No decision is taken to raise it.

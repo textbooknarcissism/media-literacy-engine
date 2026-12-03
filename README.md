@@ -5,7 +5,7 @@
 ![Version](https://img.shields.io/badge/Version-1.5.2-informational.svg)
 ![Network calls](https://img.shields.io/badge/Network%20Calls-None-lightgrey.svg)
 
-MLE reads a news headline and points at the words that are working on you. It names the technique, marks the exact characters, and gives the reader one question to ask before they click.
+MLE is a deterministic, rule-based Kotlin library that detects eleven clickbait and manipulation techniques in English news headlines. Each match returns the technique, the exact character span and the rule that fired, plus a question that prompts closer scrutiny of the headline. It uses no model and makes no network calls.
 
 ```
 These 3 Tech Stocks Could Be Poised To Surge Next Week
@@ -17,9 +17,9 @@ does the headline
 name them?"
 ```
 
-It is a Kotlin library made of fixed rules. There is no model inside it, it makes no network calls, and the same headline always gets the same answer, so every flag can be traced to the rule that produced it.
+Because the rules are fixed, the same headline always gets the same result, and every flag can be traced to the rule that produced it.
 
-MLE is a research and educational project. It tries to make a handful of headline techniques easy to name and easy to question, and it is open so that people can test the rules, challenge them and improve them. It is a ruleset, and you can use it however suits you. If you would like to help, start with [Ways to contribute](#ways-to-contribute).
+MLE is a research and educational project. It tries to make eleven headline techniques easy to name and easy to question, and it is open so that people can test the rules, challenge them and improve them. It is a ruleset, and you can use it however suits you. If you would like to help, start with [Ways to contribute](#ways-to-contribute).
 
 ## Why it exists
 
@@ -83,7 +83,7 @@ Fuller definitions, with what each rule deliberately leaves alone, are in [docs/
 
 ## How it can work
 
-MLE gives you three things for a headline: the technique, the exact characters that carry it, and one question a reader can ask. What happens next is up to whoever is using it. They might underline the words, show the question on a tap, hand a class a page of flagged headlines, or count techniques across a year of one outlet's feed.
+MLE gives you three things for a headline: the technique, the exact characters that carry it, and a question that prompts closer scrutiny of the headline. What happens next is up to whoever is using it. They might underline the words, show the question on a tap, hand a class a page of flagged headlines, or count techniques across a year of one outlet's feed.
 
 When you also have the story's summary or opening, a flag for withheld detail can show the sentence that states what the headline held back. Everything runs locally and takes well under a millisecond per headline, so none of this needs a server. The rule id on every flag lets a student, a teacher or a researcher point at the exact rule they disagree with.
 
@@ -108,9 +108,9 @@ CON-Text highlights the flagged words in a headline. Tapping one opens the techn
 
 ## How the rules are made
 
-A person writes and reviews every rule. The [codebook](docs/benchmark/codebook.md) is the authority on what counts as a technique, and a rule changes only through a new codebook version, with the reason written down. [docs/positions.md](docs/positions.md) gives the reasoning behind each line the codebook draws.
+Every rule is reviewed by hand before it ships, and none is learned by a model. The [codebook](docs/benchmark/codebook.md) is the authority on what counts as a technique, and a rule changes only through a new codebook version, with the reason written down. [docs/positions.md](docs/positions.md) gives the reasoning behind each line the codebook draws.
 
-AI is used around the rules and not inside them. It helps harvest headlines from feeds, and it helps catch bias in headline reviews. A language model also drafts the labels on the test headlines without seeing the engine's answer, and a person spot-checks them blind. No model runs when a headline is flagged and none ships in the library, which is why the same headline always gets the same answer.
+AI is used around the rules and not inside them. It helps harvest headlines from feeds, and it helps catch bias in headline reviews. A language model also drafts the labels on the test headlines without seeing the engine's answer, and a reviewer spot-checks them blind. No model runs when a headline is flagged and none ships in the library, which is why the same headline always gets the same answer.
 
 ## Ways to contribute
 
@@ -129,7 +129,7 @@ This project gets better when people disagree with it. In rough order of how muc
 
 The numbers are published so you can judge it for yourself. They come from `./gradlew :tools:benchmark:run`, and the full report is [docs/benchmark-results.md](docs/benchmark-results.md). These are for rule pack 44.
 
-The main measure is a monthly review. A person reads up to 50 headlines MLE flagged in that month's news and answers two questions about each. The target is 90% yes on both.
+The main measure is a monthly review. A reviewer reads up to 50 headlines MLE flagged in that month's news and answers two questions about each. The target is 90% yes on both.
 
 | Month | Is this a clear case? | Would the highlight and question help a reader stop and think? |
 | :--- | :--- | :--- |
@@ -138,14 +138,14 @@ The main measure is a monthly review. A person reads up to 50 headlines MLE flag
 
 The second measure is how often it leaves honest headlines alone, counted on headlines the rules were never tuned on. The target is 97.5%. It currently leaves alone 1,215 of 1,250 (97.2%), which is short of the target.
 
-The third number is reported but is not a goal: of the clickbait in those same sets, it catches 132 of 299 (44.1%). In November a person also looked at 50 headlines it had left alone and called 23 of them an obvious miss.
+The third number is reported but is not a goal: of the clickbait in those same sets, it catches 132 of 299 (44.1%). In November a reviewer also looked at 50 headlines it had left alone and called 23 of them an obvious miss.
 
-Read these with care. The sets are small, so one or two headlines move a rate by several points. The test headlines were labeled against the project's own [codebook](docs/benchmark/codebook.md): a language model drafted the labels without seeing the engine's answer, and a person spot-checks them blind. How that works, and where it is weak, is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md) and [docs/benchmark/review-process.md](docs/benchmark/review-process.md). The reasoning behind each line the codebook draws is in [docs/positions.md](docs/positions.md).
+Read these with care. The sets are small, so one or two headlines move a rate by several points. The test headlines were labeled against the project's own [codebook](docs/benchmark/codebook.md): a language model drafted the labels without seeing the engine's answer, and a reviewer spot-checks them blind. How that works, and where it is weak, is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md) and [docs/benchmark/review-process.md](docs/benchmark/review-process.md). The reasoning behind each line the codebook draws is in [docs/positions.md](docs/positions.md).
 
 Known weak spots:
 
 - It misses most subtle or unusual wording.
-- It sometimes flags literal reporting, such as "horror crash" on a real crash.
+- It sometimes flags plain reporting on real events.
 - It judges the headline. It cannot tell you whether the story is true.
 
 ## Research it builds on

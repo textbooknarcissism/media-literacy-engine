@@ -85,7 +85,7 @@ The models order headlines better than the rule score does, most of all on unsee
 
 ## 6. Caveats
 
-- **Labels are model-made.** Two language models labeled them (a blind first pass, then adjudication); a person's spot-check is pending, and the label-leniency audit has not run. Codebook v6 calls not yet reviewed in bulk (unnamed researchers or officials as anonymous sourcing; pronoun subjects) shape the week labels.
+- **Labels are model-made.** Two language models labeled them (a blind first pass, then adjudication); a reviewer's spot-check is pending, and the label-leniency audit has not run. Codebook v6 calls not yet reviewed in bulk (unnamed researchers or officials as anonymous sourcing; pronoun subjects) shape the week labels.
 - **M1's training data overlaps `chakraborty-legacy`**, which is not scored here.
 - **The held-out sets are small** (28 flagged week rows), so one row moves a rate by 3–4 points.
 - **Scoring reproduces exactly across runs** (same seed and threshold tables). Retraining was not repeated to confirm the weights reproduce.

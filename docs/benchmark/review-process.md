@@ -1,6 +1,6 @@
 # Review process
 
-How a person reviews model-produced labels, adopted 2026-10-12 after the beats-2026 spot-check. It applies to every spot-check sheet and to any label file under review.
+How a reviewer checks model-produced labels, adopted 2026-10-12 after the beats-2026 spot-check. It applies to every spot-check sheet and to any label file under review.
 
 ## Why
 

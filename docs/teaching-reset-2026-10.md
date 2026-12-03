@@ -76,7 +76,7 @@ Strict existed for two days and v1.0.0 was not yet published, so there was nothi
 **The flag review (new, the main measure).**
 - Monthly. Each rule-pack release goes out with that month's review.
 - 50 headlines that MLE flagged, drawn from the month's fresh harvest, never from tuning rows. If the month has fewer than 50 flagged headlines, all of them are used.
-- A person sees each as a reader would (headline, highlighted span, pattern name, question) and answers two yes/no questions:
+- A reviewer sees each as a reader would (headline, highlighted span, pattern name, question) and answers two yes/no questions:
   1. Is this a clear case?
   2. Would the highlight and question help a reader stop and think?
 - **Target: at least 90% yes on each question**, reported with its 95% interval.

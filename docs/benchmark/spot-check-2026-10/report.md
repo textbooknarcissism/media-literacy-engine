@@ -2,7 +2,7 @@
 
 ## What was done
 
-A person labeled 200 tuning rows blind on a separate review page: 20 labeled `NONE` and 20 labeled flagged, from each of `broadsheet-2026`, `beats-2026`, `context-2026`, `week-2026-10-19` and `harvested` (seed 20261019; `sample.json`). They never saw the model label. The answers are in `reviewer-labels.json`. The script that scored them is no longer part of the project.
+A reviewer labeled 200 tuning rows blind on a separate review page: 20 labeled `NONE` and 20 labeled flagged, from each of `broadsheet-2026`, `beats-2026`, `context-2026`, `week-2026-10-19` and `harvested` (seed 20261019; `sample.json`). They never saw the model label. The answers are in `reviewer-labels.json`. The script that scored them is no longer part of the project.
 
 The model labels compared are the version 7 labels after the full re-label (rule pack 30).
 

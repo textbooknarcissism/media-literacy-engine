@@ -4,7 +4,7 @@ Contributions are welcome from linguists, journalists, media-literacy researcher
 
 ## What the project is trying to do
 
-1. Teach, not filter. MLE shows a reader the words doing the work in a headline. It does not try to catch every manipulative one ([position 17](docs/positions.md#17-mle-is-a-teaching-tool-not-a-filter)). It speaks only when the technique is plain and a reasonable reader could not argue the headline is fair. When a headline is borderline it stays silent.
+1. Teach, not filter. MLE shows a reader which words in a headline carry the technique. It does not try to catch every manipulative one ([position 17](docs/positions.md#17-mle-is-a-teaching-tool-not-a-filter)). It speaks only when the technique is plain and a reasonable reader could not argue the headline is fair. When a headline is borderline it stays silent.
 2. Leave ordinary reporting alone. A false alarm on a responsible headline does more harm than a missed manipulative one. The benchmark gate in CI fails any change that lowers "left alone correctly" on a committed dataset. Catch rate is reported but is never a goal.
 3. Explain every flag. A detection must match a readable character range that you could defend to the person who wrote the headline.
 4. Stay neutral. The engine names a technique. Text shown to readers must never condemn an outlet, a journalist or a political position.
@@ -57,7 +57,7 @@ Where things are:
 
 ### The monthly flag review
 
-This is the project's main measure. Once a month a person answers two yes-or-no questions about up to 50 headlines MLE flagged in that month's news.
+This is the project's main measure. Once a month a reviewer answers two yes-or-no questions about up to 50 headlines MLE flagged in that month's news.
 
 1. Harvest: `./gradlew :tools:feed-harvest:haystack --args="--context-intake --since=YYYY-MM-01 --output=docs/benchmark/flag-review/YYYY-MM/intake.tsv"`
 2. Sample: `./gradlew :tools:benchmark:run --args="flag-review sample --intake docs/benchmark/flag-review/YYYY-MM/intake.tsv --month YYYY-MM"`. This writes `sample.json` beside the intake. The same intake always gives the same sample.

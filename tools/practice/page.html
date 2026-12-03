@@ -80,7 +80,7 @@ footer { font-size: 13px; color: var(--muted); }
 <div class="wrap">
   <header class="intro">
     <h1>Find the trick, or find none</h1>
-    <p class="muted">Each headline comes with no markings. Tap the words you think are working on you, or say there is nothing there. Then see what MLE marks. Most headlines are fine, and knowing that is part of the skill.</p>
+    <p class="muted">Each headline comes with no markings. Tap the words you think are clickbait or manipulation, or say there is nothing there. Then see what MLE marks. Most headlines are fine, and knowing that is part of the skill.</p>
   </header>
   <div class="notice" id="nostore" hidden>This browser would not let the page keep your answers, so they will be lost when you close it.</div>
   <main id="main"></main>
@@ -192,7 +192,7 @@ footer { font-size: 13px; color: var(--muted); }
     });
     check.addEventListener("click", () => reveal(c));
     none.addEventListener("click", () => { state.picked = new Set(); reveal(c); });
-    const q = el("p", { className: "prompt", textContent: "Is anything in this headline working on you? Tap the words." });
+    const q = el("p", { className: "prompt", textContent: "Is there clickbait or manipulation in this headline? Tap the words." });
     q.tabIndex = -1;
     q.dataset.focus = "1";
     render(el("section", { className: "card", ariaLabel: "Headline " + (state.i + 1) }, progress(), q, h, el("div", { className: "actions" }, check, none)));

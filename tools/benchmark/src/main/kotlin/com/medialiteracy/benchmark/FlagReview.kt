@@ -13,7 +13,7 @@ import java.io.File
 /**
  * The monthly flag review (docs/teaching-reset-2026-10.md §6), MLE's main
  * measure: of the headlines it flagged, is each a clear case, and would the
- * highlight and question help a reader stop and think? A person answers both
+ * highlight and question help a reader stop and think? A reviewer answers both
  * on a review page; no model reads the headlines.
  *
  *   flag-review sample --intake <context intake tsv> --month YYYY-MM [--size 50]
