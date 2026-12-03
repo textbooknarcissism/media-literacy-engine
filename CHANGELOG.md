@@ -18,6 +18,12 @@ Work that is finished but not yet released sits under **Unreleased** at the top.
 
 Nothing yet.
 
+## 1.5.2 (2026-12-02)
+
+Rule pack 44, codebook 16. Both unchanged, and no verdict changes. Notes in the edge cases and the labeled datasets use American spelling and neutral wording throughout, and a few comments and reference notes are reworded.
+
+**For apps.** Nothing to handle. Every headline gets the same verdict as in 1.5.1.
+
 ## 1.5.1 (2026-12-02)
 
 Rule pack 44, codebook 16. Both unchanged, and no verdict changes. Wording in code comments, test notes and dataset notes is tidied, and a row a person labeled now names its labeler `reviewer`. The spot-check answers are renamed to `docs/benchmark/spot-check-2026-10/reviewer-labels.json`. `node tools/check.mjs` now fails when a doc states the wrong version, rule pack or codebook, and a new test checks that the README examples print exactly what the engine prints. The README screenshots show the current Know News screens, and the README no longer has a "Use it in your app" section; the library is unchanged.

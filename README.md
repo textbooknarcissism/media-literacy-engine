@@ -2,7 +2,7 @@
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-blue.svg)](https://kotlinlang.org)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/Version-1.5.1-informational.svg)
+![Version](https://img.shields.io/badge/Version-1.5.2-informational.svg)
 ![Network calls](https://img.shields.io/badge/Network%20Calls-None-lightgrey.svg)
 
 MLE reads a news headline and points at the words that are working on you. It names the technique, marks the exact characters, and gives the reader one question to ask before they click.

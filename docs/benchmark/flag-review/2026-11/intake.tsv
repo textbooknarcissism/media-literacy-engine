@@ -1,4 +1,4 @@
-# Context-labelled set, intake. No detector labels: read each summary and story, then label blind.
+# Context-labeled set, intake. No detector labels: read each summary and story, then label blind.
 id	beat	outlet	articleType	typeSource	feedUrl	link	harvestedAt	headline	summary	pageSection	pageType	fetchStatus
 bb2c9e9485d6aa797dc3c73f458ccd4a62d81b4fe049e2169a08eb48a6d0697f	us-mainstream	ABC News			https://abcnews.go.com/abcnews/topstories	https://abcnews.com/Politics/democrats-flip-statehouses-midterm-wave/story?id=137924342	2026-11-09	Democrats flip statehouses in midterm wave	The showing across the country that flipped Congress to Democratic control on Election Day also trickled down to the state and local level.	Politics	NewsArticle	ok
 d11af8d647a9e98e6b73382cd776e5664803217c71b51ac5faba9c46248a9407	us-mainstream	ABC News			https://abcnews.go.com/abcnews/topstories	https://abcnews.com/US/judge-denies-lindsay-clancys-motion-dismiss-case/story?id=137987186	2026-11-09	Judge denies Lindsay Clancy's motion to dismiss case	The judge's decision clears the way for a potential retrial.	US	NewsArticle	ok

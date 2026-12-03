@@ -47,4 +47,4 @@ Bibliographic details were checked against the publishers' records (DOI, arXiv, 
 
 ## Related Tools Considered
 
-* **VADER** (Hutto & Gilbert, 2014), [VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text](https://ojs.aaai.org/index.php/ICWSM/article/view/14550). We considered it and chose to analyze writing register rather than event sentiment (see METHODOLOGY §4).
+* **VADER** (Hutto & Gilbert, 2014), [VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text](https://ojs.aaai.org/index.php/ICWSM/article/view/14550). Considered, and not used: the rules analyze writing register rather than event sentiment (see METHODOLOGY §4).

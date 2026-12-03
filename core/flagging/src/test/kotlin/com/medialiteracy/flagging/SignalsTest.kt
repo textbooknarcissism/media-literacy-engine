@@ -293,7 +293,7 @@ class SignalsTest {
         // A passive label with nobody behind it is anonymous; naming the speaker settles it.
         assertEquals(1, Signals.allMatches("agentless_label", "Airbnb bans hosts from demanding guests strip beds - as new rules are branded a 'nightmare'", defaultAllowlist).size)
         assertTrue(Signals.allMatches("agentless_label", "Minister was branded a liar by Starmer", defaultAllowlist).isEmpty())
-        // A closure of a space or programme is literal, not conflict.
+        // A closure of a space or program is literal, not conflict.
         assertEquals(1, Signals.allMatches("literal_event_or_alert", "Microsoft shuts down its beloved maker space", defaultAllowlist).size)
         // "You probably don't have" is not a gap in what you know.
         val pun = "I know you probably don't have mushroom in your backlog, but fungus looter shooter Mycopunk is now out in 1.0"

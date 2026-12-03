@@ -42,7 +42,7 @@ Write-Output ""
 Write-Output "Flag review $Month"
 Write-Output "------------------"
 
-# 1. Harvest fresh headlines (fetches pages; stories already in a labelled set are skipped)
+# 1. Harvest fresh headlines (fetches pages; stories already in a labeled set are skipped)
 Write-Output "[1/2] Harvesting news published since $since into $intake ..."
 "=== $(Get-Date -Format 'u') harvest ===" | Out-File -FilePath $log -Encoding utf8
 & cmd.exe /c "`"$gradlew`" :tools:feed-harvest:haystack --args=`"--context-intake --since=$since --output=$intake`" -q >> `"$log`" 2>&1"
