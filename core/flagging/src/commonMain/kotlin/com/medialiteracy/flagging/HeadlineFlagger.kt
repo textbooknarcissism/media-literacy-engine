@@ -418,7 +418,7 @@ internal fun normalizeHeadline(headline: String): String {
     for (i in chars.indices) {
         chars[i] = normalizeChar(chars[i])
     }
-    return String(chars)
+    return chars.concatToString()
 }
 
 private fun normalizeChar(c: Char): Char = when (c) {

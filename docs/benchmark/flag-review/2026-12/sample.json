@@ -1,0 +1,1131 @@
+{
+    "month": "2026-12",
+    "codebook": 16,
+    "rulePack": 44,
+    "intake": "docs/benchmark/flag-review/2026-12/intake.tsv",
+    "headlines": 369,
+    "flagged": 34,
+    "items": [
+        {
+            "k": "f01",
+            "id": "388e9f30f47c13b4415761a87f7fd4b1b5fef6788b6b28534eceba26fb21a2e0",
+            "outlet": "CBC News Canada",
+            "link": "https://www.cbc.ca/news/world/explosives-street-clashes-and-a-security-court-lebanon-s-high-stakes-showdown-with-hezbollah-9.7453778?cmp=rss",
+            "headline": "Lebanon government's showdown with Iran-backed Hezbollah could reshape the region",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "could",
+                    "start": 57,
+                    "end": 62,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f02",
+            "id": "6ed9439ac65f5adf5df2a2e87e322d4342936b6ffa9af4b1acd38f8a7b80362b",
+            "outlet": "ScienceDaily",
+            "link": "https://www.sciencedaily.com/releases/2026/12/261202040834.htm",
+            "headline": "This popular fermented food could help flush nanoplastics from your body",
+            "level": "PROMINENT",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "This popular fermented food",
+                    "start": 0,
+                    "end": 27,
+                    "question": "Which things is it talking about, and does the headline name them?"
+                },
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "could",
+                    "start": 28,
+                    "end": 33,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f03",
+            "id": "02d878ef193b544e689ed304e5feda96a8c91ff8e78fd84437e88e2112e7565c",
+            "outlet": "Grist",
+            "link": "https://grist.org/science/100-experts-wargamed-the-collapse-of-a-vital-atlantic-current-this-is-what-happened/",
+            "headline": "100 experts wargamed the collapse of a vital Atlantic current. This is what happened.",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "This is what",
+                    "start": 63,
+                    "end": 75,
+                    "question": "What is the answer, and could the headline have just said it?"
+                }
+            ]
+        },
+        {
+            "k": "f04",
+            "id": "f289ace54dc5f5d9f098a40addf87d30b945117a48dac181476fea929a7c49d2",
+            "outlet": "Daily Express",
+            "link": "https://www.express.co.uk/news/uk/2272910/raf-fairford-terror-plot-arrests-update",
+            "headline": "Men arrested in RAF Fairford ‘terror plot’ released as police issue bombshell statement",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "vague_sourcing",
+                    "name": "Vague sourcing",
+                    "text": "‘terror plot’",
+                    "start": 29,
+                    "end": 42,
+                    "question": "Who, specifically, is saying this?"
+                }
+            ]
+        },
+        {
+            "k": "f05",
+            "id": "c0cda061b2b5af557d483207aaed700704bfc9c83cb11b7bb94de7dfa9befa2b",
+            "outlet": "Business Insider",
+            "link": "https://www.businessinsider.com/best-things-to-do-st-augustine-florida-not-worth-it-2026-12",
+            "headline": "I spent a day in St. Augustine, Florida. Here are 3 things that were totally worth doing and 2 I'd skip next time.",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "Here are 3 things",
+                    "start": 41,
+                    "end": 58,
+                    "question": "What are the numbered things, and does the headline name any of them?"
+                }
+            ]
+        },
+        {
+            "k": "f06",
+            "id": "3421daacef613275b9a100d3a27d8d72f50cc6761757aeb39cc3a48fd5e8514c",
+            "outlet": "ScienceAlert",
+            "link": "https://www.sciencealert.com/a-nasa-probe-has-detected-a-mysterious-structure-at-the-edge-of-the-solar-system",
+            "headline": "A NASA Probe Has Detected a Mysterious Structure at The Edge of The Solar System",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "a Mysterious Structure",
+                    "start": 26,
+                    "end": 48,
+                    "question": "What is the surprising thing, and why isn't it named?"
+                }
+            ]
+        },
+        {
+            "k": "f07",
+            "id": "0ac08d50fe7f856cbd0121f95136de5d0e56679610be07f1e023d2cf453ac7b8",
+            "outlet": "Daily Express",
+            "link": "https://www.express.co.uk/news/uk/2272913/From-the-World-Cup-to-a-solar-eclipse",
+            "headline": "From the World Cup to a solar eclipse - here's what Brits Googled most in 2026",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "here's what",
+                    "start": 40,
+                    "end": 51,
+                    "question": "What is the answer, and could the headline have just said it?"
+                }
+            ]
+        },
+        {
+            "k": "f08",
+            "id": "c7ab590f53269ef07c2671a095903271d173e9d75ecbf4c7ea48a047d7f7fc80",
+            "outlet": "Manchester Evening News",
+            "link": "https://www.manchestereveningnews.co.uk/news/tv/leigh-francis-says-hes-wobbly-35034229",
+            "headline": "Leigh Francis says he's 'wobbly' after I'm A Celebrity hospital dash revealed",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "' after I'm A Celebrity hospital dash revealed",
+                    "start": 31,
+                    "end": 77,
+                    "question": "What was revealed, and could the headline have said it?"
+                }
+            ]
+        },
+        {
+            "k": "f09",
+            "id": "5be9aeb3082c2a6fd2a9278bfbefd3d0ec8116e94c1fe03628122800c59f7337",
+            "outlet": "SciTechDaily",
+            "link": "https://scitechdaily.com/the-secret-to-exercises-brain-benefits-may-be-hiding-in-the-vagus-nerve/",
+            "headline": "The Secret to Exercise’s Brain Benefits May Be Hiding in the Vagus Nerve",
+            "level": "PROMINENT",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "The Secret to",
+                    "start": 0,
+                    "end": 13,
+                    "question": "What has been left out, and could it have been said here?"
+                },
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "May",
+                    "start": 40,
+                    "end": 43,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f10",
+            "id": "4a774d94560b62000c1a9926f547cf8c6d7b067c450c3541dd2a85b27c3afbc3",
+            "outlet": "Financial Times",
+            "link": "https://www.ft.com/content/1990e45e-a255-4166-ad4c-6e8e1f53a167?syn-25a6b1a6=1",
+            "headline": "An alarming watershed in Germany",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "manufactured_fear",
+                    "name": "Alarmist framing",
+                    "text": "alarming",
+                    "start": 3,
+                    "end": 11,
+                    "question": "Does it say who is actually at risk, and how likely it is?"
+                }
+            ]
+        },
+        {
+            "k": "f11",
+            "id": "c84e03dc5bb33cfcab2fb970c6f337fabf42fc74f52b75fc0a7511df005b3fab",
+            "outlet": "Nature",
+            "link": "https://www.nature.com/articles/d41586-026-03962-8",
+            "headline": "Breakthrough ‘metalens’ tech could transform medicine — and your phone",
+            "level": "PROMINENT",
+            "hits": [
+                {
+                    "technique": "science_overhype",
+                    "name": "Early science",
+                    "text": "Breakthrough",
+                    "start": 0,
+                    "end": 12,
+                    "question": "Has this been tested on people, or only in a lab or on animals?"
+                }
+            ]
+        },
+        {
+            "k": "f12",
+            "id": "b4932843909178207f9f67bd7ac99bf0ea29b595e157f55db29ad4e27fd8fb13",
+            "outlet": "Mother Jones",
+            "link": "https://www.motherjones.com/politics/2026/12/supreme-court-republican-national-committee-mi-familia-vota-national-voter-registration-act-proof-of-citizenship-purges/",
+            "headline": "SCOTUS Could Greenlight Discriminatory Proof of Citizenship Laws and Last-Minute Voter Purges",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "Could",
+                    "start": 7,
+                    "end": 12,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f13",
+            "id": "017e7ea46ab18661efb202d3af0b31f1ff6c0ec11596aa2f724ab81555cdddce",
+            "outlet": "Carbon Brief",
+            "link": "https://www.carbonbrief.org/qa-how-the-ipcc-narrowly-avoided-a-financial-precipice-and-what-happens-next",
+            "headline": "Q&A: How the IPCC narrowly avoided a financial ‘precipice’ – and what happens next",
+            "level": "PROMINENT",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "what happens next",
+                    "start": 65,
+                    "end": 82,
+                    "question": "What has been left out, and could it have been said here?"
+                }
+            ]
+        },
+        {
+            "k": "f14",
+            "id": "bc5772aea59960caca20325bf78bd67631f8fbc4892c339d27e2a58e89be6435",
+            "outlet": "ScienceDaily",
+            "link": "https://www.sciencedaily.com/releases/2026/12/261203012630.htm",
+            "headline": "A hidden and potentially curable cause of high blood pressure may affect millions",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "may",
+                    "start": 62,
+                    "end": 65,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f15",
+            "id": "5b361196a384435ff38aacea5f6d561116b81e724dc936034c5323cc28579a00",
+            "outlet": "Guardian Environment",
+            "link": "https://www.theguardian.com/environment/2026/dec/07/guy-fieri-wolf-north-america-ageing-research",
+            "headline": "How Guy Fieri the wolf could revolutionize our understanding of animal elders",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "could",
+                    "start": 23,
+                    "end": 28,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f16",
+            "id": "8c133c31756384a8342fd4c1108de57cfd7ee4ef9fddf06a7309dd0a261845db",
+            "outlet": "ScienceDaily",
+            "link": "https://www.sciencedaily.com/releases/2026/12/261203012508.htm",
+            "headline": "Popular sleep supplement linked to a 90% higher risk of heart failure",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "Popular sleep supplement",
+                    "start": 0,
+                    "end": 24,
+                    "question": "Which one is it, and why isn't it named?"
+                }
+            ]
+        },
+        {
+            "k": "f17",
+            "id": "a1e0507eb8334b9a75590debeb96e08987856278beed631bcc447b6b38e6e9e7",
+            "outlet": "MarketWatch",
+            "link": "https://www.marketwatch.com/story/oracles-stock-sentiment-is-near-max-negative-but-that-could-be-a-good-thing-for-the-bulls-analysts-say-678659eb?mod=mw_rss_topstories",
+            "headline": "Oracle’s stock sentiment is ‘near max negative.’ But that could be a good thing for the bulls, analysts say.",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "vague_sourcing",
+                    "name": "Vague sourcing",
+                    "text": ", analysts say.",
+                    "start": 93,
+                    "end": 108,
+                    "question": "Who, specifically, is saying this?"
+                }
+            ]
+        },
+        {
+            "k": "f18",
+            "id": "cc1af00362a2b3f9580c27d8d912420cb2379cb14ea2076787d36f986485c6bc",
+            "outlet": "Inside Climate News",
+            "link": "https://insideclimatenews.org/news/09122026/oregon-sea-otter-reintroduction/",
+            "headline": "Sea Otters Could Help Restore Oregon’s Kelp Forests. But Crab Fishers Have Concerns.",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "Could",
+                    "start": 11,
+                    "end": 16,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f19",
+            "id": "dd03c2dac080d1e14c5f3cbbbff8b2d1226dfa4f5926f8162f3b0bd3eb26140a",
+            "outlet": "Fortune",
+            "link": "https://fortune.com/2026/12/09/franklin-templeton-ceo-jenny-johnson-nvidia-jensen-huang-affairs-scandal-hr-policies-corporate-governance-ceo-accountability-succession-planning/",
+            "headline": "Franklin Templeton chief says Nvidia’s scandal shows why CEOs must follow HR policies—if they don’t, ‘nobody else does’",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "shows why",
+                    "start": 47,
+                    "end": 56,
+                    "question": "What does it actually show or find, and why isn't that in the headline?"
+                }
+            ]
+        },
+        {
+            "k": "f20",
+            "id": "df83b885fbaf5006e90e6576ab7b9cee2f2aa9b27a0ee0642c72739c1d20a613",
+            "outlet": "New Atlas",
+            "link": "https://newatlas.com/electronics/rewritable-display-paper-electronics/",
+            "headline": "This electronic display works without electricity – here's how",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "here's how",
+                    "start": 52,
+                    "end": 62,
+                    "question": "What is the answer, and could the headline have just said it?"
+                }
+            ]
+        },
+        {
+            "k": "f21",
+            "id": "4e3c1a1df655571bc8756faa6d80ba4d715b81eac1bd080ef05c11bf6da8e095",
+            "outlet": "Inside Climate News",
+            "link": "https://insideclimatenews.org/news/07122026/birmingham-darter-closer-to-endangered-species-status/",
+            "headline": "Existentially Threatened by a Data Center, This Colorful Fish Moves One Step Closer to Federal Protection",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "This Colorful Fish Moves",
+                    "start": 43,
+                    "end": 67,
+                    "question": "Which things is it talking about, and does the headline name them?"
+                }
+            ]
+        },
+        {
+            "k": "f22",
+            "id": "b96c186f3b137740d77ab0590cbcb3ec779fead8191aaa42c3653e9a6dfe7f63",
+            "outlet": "The Independent",
+            "link": "https://www.independent.co.uk/news/uk/home-news/russia-ukraine-zelensky-putin-hybrid-warfare-uk-markets-b3099338.html",
+            "headline": "How Russia could use hybrid warfare against Britain’s financial markets",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "could",
+                    "start": 11,
+                    "end": 16,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f23",
+            "id": "ae2caeb5661e43e4d4b52c7aa024fc7391d389d80486c585cbf10db65ff55777",
+            "outlet": "MarketWatch",
+            "link": "https://www.marketwatch.com/story/these-inflation-numbers-will-be-key-to-the-feds-interest-rate-hikes-in-2027-heres-what-to-know-4b21761c?mod=mw_rss_topstories",
+            "headline": "These inflation numbers will be key to the Fed’s interest-rate hikes in 2027. Here’s what to know.",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "These inflation numbers",
+                    "start": 0,
+                    "end": 23,
+                    "question": "Which things is it talking about, and does the headline name them?"
+                }
+            ]
+        },
+        {
+            "k": "f24",
+            "id": "73a3f9c0305879899fba67eb21d9621f847185f4b661cf563cdf0bcc45de1075",
+            "outlet": "SciTechDaily",
+            "link": "https://scitechdaily.com/these-bacteria-killing-viruses-could-succeed-where-antibiotics-fail/",
+            "headline": "These Bacteria-Killing Viruses Could Succeed Where Antibiotics Fail",
+            "level": "PROMINENT",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "These Bacteria-Killing Viruses",
+                    "start": 0,
+                    "end": 30,
+                    "question": "Which things is it talking about, and does the headline name them?"
+                },
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "Could",
+                    "start": 31,
+                    "end": 36,
+                    "question": "Whose guess is this, and what is it based on?"
+                },
+                {
+                    "technique": "science_overhype",
+                    "name": "Early science",
+                    "text": "Killing Viruses",
+                    "start": 15,
+                    "end": 30,
+                    "question": "Has this been tested on people, or only in a lab or on animals?"
+                }
+            ]
+        },
+        {
+            "k": "f25",
+            "id": "f1e1281c273582f3da88343c4796dcafc7ae54ec7a774a5878a846d246fa4ac7",
+            "outlet": "SciTechDaily",
+            "link": "https://scitechdaily.com/a-simple-change-to-a-common-prostate-test-could-reveal-more-dangerous-cancers/",
+            "headline": "A Simple Change to a Common Prostate Test Could Reveal More Dangerous Cancers",
+            "level": "PROMINENT",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "Simple Change",
+                    "start": 2,
+                    "end": 15,
+                    "question": "What is it, exactly, and why does the headline describe it without saying it?"
+                },
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "Could",
+                    "start": 42,
+                    "end": 47,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f26",
+            "id": "71d6107f334f9261250b6e8008de1516675faba19d298405ae7340d7faad7067",
+            "outlet": "Manchester Evening News",
+            "link": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/im-going-end-your-life-35028577",
+            "headline": "'I'm going to end your life tonight': Thug's chilling threat as he strangled ex-partner unconscious",
+            "level": "PROMINENT",
+            "hits": [
+                {
+                    "technique": "manufactured_fear",
+                    "name": "Alarmist framing",
+                    "text": "chilling",
+                    "start": 45,
+                    "end": 53,
+                    "question": "Does it say who is actually at risk, and how likely it is?"
+                },
+                {
+                    "technique": "opinion_as_fact",
+                    "name": "Opinion as fact",
+                    "text": "Thug",
+                    "start": 38,
+                    "end": 42,
+                    "question": "Is that word a fact about them, or the writer's opinion of them?"
+                }
+            ]
+        },
+        {
+            "k": "f27",
+            "id": "ca3e14ea4baa482ea4508c1b799e45a2a58f21d087f29456865cd457cc2311fa",
+            "outlet": "E! Online",
+            "link": "https://www.eonline.com/news/1438709/tom-brady-shares-his-gisele-buendchens-son-benjamin-is-making-house-music?cmpid=rss-syndicate-genericrss-us-top_stories",
+            "headline": "Tom Brady Shares Son Benjamin’s Special Talent—and It’s Not Sports",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "and It’s Not S",
+                    "start": 47,
+                    "end": 61,
+                    "question": "It says what the answer is not. What is it?"
+                }
+            ]
+        },
+        {
+            "k": "f28",
+            "id": "80c53a4362a531272384d51cf10ec676f0c107cefc080d754f492857d23b34b9",
+            "outlet": "Daily Express",
+            "link": "https://www.express.co.uk/life-style/health/2272948/christmas-day-strolls-are-must",
+            "headline": "Christmas Day walk essential for Brits - and there's 1 more reason to get out this year",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "1 more reason",
+                    "start": 53,
+                    "end": 66,
+                    "question": "What is the one thing, and could the headline have named it?"
+                }
+            ]
+        },
+        {
+            "k": "f29",
+            "id": "ccdcc07048cc778ef23145fd893753e74d443a0ae79fd3428a5d54f858f9e159",
+            "outlet": "The Globe and Mail",
+            "link": "https://www.theglobeandmail.com/world/article-trump-family-jared-kushner-albania-development-protests-environment/",
+            "headline": "The Trump family may have sparked a revolution in Albania",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "may",
+                    "start": 17,
+                    "end": 20,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f30",
+            "id": "46a80911931ecc1067d55a5c07a5244f9b292490cfbb6d5aa332628ff6e3fb3e",
+            "outlet": "Sydney Morning Herald",
+            "link": "https://www.smh.com.au/culture/tv-and-radio/bondi-attack-documentary-seven-minutes-that-changed-australia-review-20261210-p61kcs.html?ref=rss&utm_medium=rss&utm_source=rss_feed",
+            "headline": "We know what happened at Bondi. This documentary makes it even more personal",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "This documentary makes it",
+                    "start": 32,
+                    "end": 57,
+                    "question": "Which things is it talking about, and does the headline name them?"
+                }
+            ]
+        },
+        {
+            "k": "f31",
+            "id": "faeac282c606a000f657b70de09c6277d4979a325bbab3b8b506748fbe97c622",
+            "outlet": "NBC News",
+            "link": "https://www.nbcnews.com/science/environment/el-nino-sea-lions-seabirds-marine-animals-death-rcna613559",
+            "headline": "Why this El Niño could become one of the deadliest on record for sea animals",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "could",
+                    "start": 17,
+                    "end": 22,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f32",
+            "id": "797fdf7c9414977f5c8ef5c443b4021a3b6705eb398ee42aacc59641f16969c5",
+            "outlet": "CNBC",
+            "link": "https://www.cnbc.com/select/how-a-fed-rate-hike-could-affect-your-credit-card-debt/",
+            "headline": "The Fed raised interest rates for the second time this year. Here's what it could mean for your credit card debt",
+            "level": "PROMINENT",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "Here's what",
+                    "start": 61,
+                    "end": 72,
+                    "question": "What is the answer, and could the headline have just said it?"
+                },
+                {
+                    "technique": "speculative_hedge",
+                    "name": "Speculation",
+                    "text": "could",
+                    "start": 76,
+                    "end": 81,
+                    "question": "Whose guess is this, and what is it based on?"
+                }
+            ]
+        },
+        {
+            "k": "f33",
+            "id": "2711fa10022c73a4d793794212d10cdb4d5ad6fc9c7496571a9850a8c38f5785",
+            "outlet": "TechCrunch",
+            "link": "https://techcrunch.com/2026/12/09/nobody-likes-my-pretty-pink-surveillance-device/",
+            "headline": "This tiny pink gadget from Amazon listened to my conversations for four days, and everyone else’s, too",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "curiosity_gap",
+                    "name": "Withheld detail",
+                    "text": "This tiny pink gadget",
+                    "start": 0,
+                    "end": 21,
+                    "question": "Which things is it talking about, and does the headline name them?"
+                }
+            ]
+        },
+        {
+            "k": "f34",
+            "id": "e935d0924eeb00afe06803bc1c501441059c4d52bea9a111d7a6698c245820d0",
+            "outlet": "UPI",
+            "link": "https://www.upi.com/Top_News/US/2026/12/09/trump-harp-demands-federal-reserve-interest-rate-cut/5791796828158/",
+            "headline": "Trump reportedly emailed demand for interest rate cuts to Fed",
+            "level": "SUBTLE",
+            "hits": [
+                {
+                    "technique": "vague_sourcing",
+                    "name": "Vague sourcing",
+                    "text": "reportedly",
+                    "start": 6,
+                    "end": 16,
+                    "question": "Who is reporting this, and have they shown how they know?"
+                }
+            ]
+        }
+    ],
+    "unflagged": [
+        {
+            "k": "m01",
+            "id": "966c0bbb8a859699259726a50ba762936404fb2630db5e2e84720f22de26fd4d",
+            "outlet": "BBC News",
+            "link": "https://www.bbc.co.uk/news/videos/ckr5gp07r2r8o?at_medium=RSS&at_campaign=rss",
+            "headline": "Watch: What's behind the public shutdown in Iran?",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m02",
+            "id": "b1eea19be4f2fc6c4cf72ea8501c08a49e22869b2741a07ceff9f1a6aac4cab0",
+            "outlet": "MarketWatch",
+            "link": "https://www.marketwatch.com/story/planning-to-pay-off-debt-and-save-more-in-2027-why-wednesdays-fed-decision-is-critical-for-your-financial-resolutions-76e94eb6?mod=mw_rss_topstories",
+            "headline": "Planning to pay off debt and save more in 2027? Why Wednesday’s Fed decision is critical for your financial resolutions.",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m03",
+            "id": "52d8cc03b5451cd2b1335545e4fbd1a19346085d53ff71fedfd16ef61160eb4c",
+            "outlet": "BBC Sport",
+            "link": "https://www.bbc.co.uk/sport/boxing/articles/c50md2vg8wd2o?at_medium=RSS&at_campaign=rss",
+            "headline": "Joshua respects Fury but they'll never be friends - Hearn",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m04",
+            "id": "6eee6a78044af6c6bf59a1d693dbb7adcddd13e1b385f87293059727cb23412a",
+            "outlet": "Sydney Morning Herald",
+            "link": "https://www.smh.com.au/sport/cricket/lyon-sets-sights-on-india-as-champion-spinner-prepares-to-leave-sydney-20261210-p61l8b.html?ref=rss&utm_medium=rss&utm_source=rss_feed",
+            "headline": "Lyon sets sights on India as champion spinner prepares to leave Sydney",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m05",
+            "id": "b6fa393deaf4731fd0adef94e6a458f88921be6d984bafccc23767de82bfe7e4",
+            "outlet": "Daily Star",
+            "link": "https://www.dailystar.co.uk/news/latest-news/breaking-boy-4-found-dead-37961579",
+            "headline": "Boy, 4, found dead in pond in UK town pictured after man and woman arrested",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m06",
+            "id": "893bf7b04f52276ef4ee1b5c7da8e488d5d95d2e900d68ae102d1e548b254afd",
+            "outlet": "The Atlantic",
+            "link": "https://www.theatlantic.com/photography/2026/12/2026-photos-how-first-months-unfolded/689694/?utm_source=feed",
+            "headline": "2026 in Photos: How the First Months Unfolded",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m07",
+            "id": "10ecef4f1f255f21bb544ac07a559f583289783e5d85e9c62423ae966fa7a53f",
+            "outlet": "CBC News Canada",
+            "link": "https://www.cbc.ca/news/canada/montreal/kangaroo-boucherville-texas-9.7453907?cmp=rss",
+            "headline": "Kangaroo found in Boucherville, Que., now having fun under the Texan sun",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m08",
+            "id": "9e3d1a902c1fb2d98ab55253fb8cbbfcec37ec558dc348814a84bd989045822b",
+            "outlet": "Daily Mail",
+            "link": "https://www.dailymail.com/travel/article-16356087/best-airports-skytrax-five-star-2026.html?ns_mchannel=rss&ito=1490&ns_campaign=1490",
+            "headline": "The 12 airports officially named the world's best in the 'Oscars' of aviation - from one with a 40m indoor waterfall to others featuring luxury spas",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m09",
+            "id": "4242f9f8cde1c9c0abdb15e18d97f671fc4365fe89d2bfa7d8bae4c8ce5cc27f",
+            "outlet": "Condé Nast Traveler",
+            "link": "https://www.cntraveler.com/story/how-netflixs-pride-and-prejudice-created-a-lush-new-regency-world-across-england",
+            "headline": "How Netflix’s Pride and Prejudice Created a Lush New Regency World Across England",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m10",
+            "id": "4a2aa1deb5982576fa6bc26a1b2c06cb83ce3679097202290486c25de610c6c6",
+            "outlet": "Deutsche Welle",
+            "link": "https://www.dw.com/en/germany-white-tiger-online-abuser-gets-over-9-years-in-jail/a-80157407?maca=en-rss-en-all-1573-rdf",
+            "headline": "Germany: 'White Tiger' online abuser gets over 9 years in jail",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m11",
+            "id": "5845efd0cd2e5e06f75af20be10c56b48f3f2f68fcfc12ba978cbbf7fb6dabba",
+            "outlet": "Axios",
+            "link": "https://www.axios.com/2026/12/03/europa-clipper-earth-flyby",
+            "headline": "NASA's Europa probe is about to zoom past Earth for a speed boost",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m12",
+            "id": "ba1847bd51a5da4e4d21bfd26a405d0e928bd738252a33fb4db92d69d7ee9ca0",
+            "outlet": "PC Gamer",
+            "link": "https://www.pcgamer.com/games/sim/you-want-to-show-off-maps-that-even-newdark-struggles-with-thief-the-tarnished-mirror-almost-went-old-school-but-the-devs-wanted-to-show-what-the-remaster-could-do/",
+            "headline": "'You want to show off maps that even NewDark struggles with': Thief: The Tarnished Mirror almost went old-school, but the devs wanted to show what the remaster could do",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m13",
+            "id": "cfe685577d7d1da6ee6ba7789ce5c989831fdccea16a70ffd9a4c812768811e9",
+            "outlet": "The Hill",
+            "articleType": "opinion",
+            "link": "https://thehill.com/opinion/international/6267831-trump-eisengot-iran-strategy/",
+            "headline": "Will there be an Eisenkot honeymoon with America?",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m14",
+            "id": "19a77878af633b3a6bd8e2fe62af39057b67de5f7b866fef3d7566b3e3a1cc78",
+            "outlet": "The Independent",
+            "link": "https://www.independent.co.uk/news/uk/politics/reform-restore-norfolk-county-council-b3099587.html",
+            "headline": "Reform agrees to support Restore’s ‘hostile environment’ policy in Norfolk",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m15",
+            "id": "a3f2066316c0f2b0597f3430a88b2cd4bc1b0b9ad3d82401135bb4f5022fe009",
+            "outlet": "Inside Climate News",
+            "link": "https://insideclimatenews.org/news/07122026/exotic-animal-cafes-in-america/",
+            "headline": "Exotic Animal Cafes Are Leapfrogging From Asia to the US—and Causing Problems",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m16",
+            "id": "12af8cfe3d071c4730c13f8871db7878650fafba0725e2e8e7ae7b88d25e5a5a",
+            "outlet": "Carbon Brief",
+            "link": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
+            "headline": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m17",
+            "id": "74db2a56630250804bab74e20723566275bd6b681690d36301832864d9dc9182",
+            "outlet": "Politico",
+            "link": "https://www.politico.com/news/2026/12/08/alexandria-ocasio-cortez-progressive-scramble-01199440",
+            "headline": "AOC’s Senate bid has the progressive left scrambling",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m18",
+            "id": "9363695fa6ad41c8355d5d234bc0f4202c40506dfed6302620db552908cc89fe",
+            "outlet": "Manchester Evening News",
+            "link": "https://www.manchestereveningnews.co.uk/news/greater-manchester-news/millionaire-rapist-lawrence-jones-loses-35032657",
+            "headline": "Millionaire rapist Lawrence Jones loses second conviction appeal as he's ordered to pay £10k",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m19",
+            "id": "44ce1843df224d050674ef8cde7b2a103613fb733ce27c36b09eb2bb86b06bed",
+            "outlet": "Redwood City Pulse",
+            "link": "https://www.rwcpulse.com/community/2026/12/09/local-news-lasting-impact-3/",
+            "headline": "Local News. Lasting Impact.",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m20",
+            "id": "8c409fac1111ee0f3165a609b72b8dcd2b8244f8a180cb2605fa38da9ce4b1c7",
+            "outlet": "PBS NewsHour",
+            "link": "https://www.pbs.org/newshour/show/doj-accuses-chinese-ceo-of-smuggling-nvidia-chips-into-china",
+            "headline": "DOJ says Chinese CEO helped Megaspeed smuggle Nvidia chips into China",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m21",
+            "id": "8f59bba781f3eeb52df7dee61defc5f71ac6ee3bb40bbb1127ce1ee880ad1643",
+            "outlet": "ProPublica",
+            "link": "https://www.propublica.org/article/oklahoma-oil-well-purges-pollution-model",
+            "headline": "How We Identified Oklahoma Oil Wells at Risk of Expelling Toxic Wastewater",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m22",
+            "id": "3c93879ea92f67519542031bf21750e16337fdabec49b381236a7421ab53a866",
+            "outlet": "Grist",
+            "link": "https://grist.org/equity/how-disaster-response-fails-to-reach-the-deaf-community/",
+            "headline": "How disaster response fails to reach the Deaf community",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m23",
+            "id": "5e1c6f407c0fdaa973cc842da2cc1a85084c040dab207c53f763326c519b0d0c",
+            "outlet": "The Globe and Mail",
+            "link": "https://www.theglobeandmail.com/world/article-cyberattacks-hit-global-companies/",
+            "headline": "Cyberattacks hit companies worldwide, disrupting manufacturing, financial services and IPO plans",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m24",
+            "id": "a7fba5c965ab8d411d0c3de11ec4e4925a5569a08c3b04f25b45adbf3084d838",
+            "outlet": "Rock Paper Shotgun",
+            "link": "https://www.rockpapershotgun.com/indie-devs-devastated-after-valve-cancels-februarys-steam-next-fest-citing-approval-delays-but-not-mentioning-ai-once",
+            "headline": "Indie devs \"devastated\" after Valve cancels February's Steam Next Fest, citing approval delays but not mentioning AI once",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m25",
+            "id": "27be48a59d6d680ae0d58912c98e917ace4d23f81aa245120ead1384ba65ee48",
+            "outlet": "Breitbart",
+            "link": "https://www.breitbart.com/sports/2026/12/08/ufc-president-dana-white-called-barack-obama-to-apologize-after-josh-hokit-called-michelle-a-man/",
+            "headline": "UFC President Dana White Called Barack Obama to Apologize After Josh Hokit Called Michelle a Man",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m26",
+            "id": "62126c95619bcc6dbcd51cf13cefdd0ea2ff15b0b9d28cdb07cec06ad0b9b35f",
+            "outlet": "Financial Times",
+            "link": "https://www.ft.com/content/eb78c7a1-2c1e-4ca9-9e59-a1c64db8d0a5?syn-25a6b1a6=1",
+            "headline": "Apollo puts John Zito in pole position to succeed Marc Rowan as CEO",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m27",
+            "id": "49782c05023a6bee678bc373b7ecc6585018f5a3760506a1fd27bf727d62c51c",
+            "outlet": "SciTechDaily",
+            "link": "https://scitechdaily.com/unexpected-fish-are-appearing-in-the-arctic-and-scientists-are-worried-about-narwhals/",
+            "headline": "Unexpected Fish Are Appearing in the Arctic and Scientists Are Worried About Narwhals",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m28",
+            "id": "e161c5c2565b6088c08eefbcdd4cbc514ea4057f1113284736786fa53381b920",
+            "outlet": "Al Jazeera",
+            "link": "https://www.aljazeera.com/video/newsfeed/2026/12/9/massive-fire-torches-21-warehouses-in-indonesia?traffic_source=rss",
+            "headline": "Massive fire torches 21 warehouses in Indonesia",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m29",
+            "id": "0f97b6a5c2c7e95decca1fb8ed2ede9d41d80495618c075dcbad016b4c69c474",
+            "outlet": "The Guardian",
+            "link": "https://www.theguardian.com/sport/2026/dec/09/tom-pidcock-supports-cycling-strike-safety-issues-fin-tarling-death",
+            "headline": "Pidcock supports cycling strike over continued safety issues after Tarling death",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m30",
+            "id": "d1be557444597c4d3114db79143ebc4d85d8da984735e4f6a5ba57fce008cddb",
+            "outlet": "Guardian Environment",
+            "link": "https://www.theguardian.com/environment/gallery/2026/dec/04/week-in-wildlife-a-waving-seal-nesting-owls-and-beautiful-sharks",
+            "headline": "Week in wildlife: a waving seal, nesting owls and beautiful sharks",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m31",
+            "id": "a69e87a283158a6c8c2b9c6f4df1dc8ae9c3132ab7020c8643b99baa9c672a3a",
+            "outlet": "Engadget",
+            "link": "https://www.engadget.com/2340207/the-ghost-of-tsushima-animes-first-trailer-delivers-brief-brutality/",
+            "headline": "The Ghost of Tsushima anime's first trailer delivers brief brutality",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m32",
+            "id": "b28ed8452afcd629a2ba36e7f50f2c1bbc061ce93b5904d2ca8becc1bae0a978",
+            "outlet": "ABC News",
+            "link": "https://abcnews.com/video/138752779/",
+            "headline": "WATCH: Dolly Parton’s musical receives standing ovation on Broadway",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m33",
+            "id": "55f8ab4ecacc9e120c7d4986347333ad3e25c2093d90b1b7e5746af754435d5a",
+            "outlet": "ESPN",
+            "link": "https://www.espn.com/nhl/story/_/id/50716840/nhl-2026-27-trades-rankings-tiers-top-players-free-agents-contracts",
+            "headline": "NHL trade tiers: Could we see another superstar on the move?",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m34",
+            "id": "80172436c00d46752bac6a490cc9ba2be7a6c0a41cd828ccf1c15ff244e3fc2d",
+            "outlet": "UPI",
+            "link": "https://www.upi.com/Top_News/US/2026/12/09/supreme-court-third-country-deportations/1831796831153/",
+            "headline": "Supreme Court to hear arguments on third-country deportations",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m35",
+            "id": "34771567b2c46f6f0f39bc2f9a712f776dc20d9d07b04bff0c54d82b4a1f8f47",
+            "outlet": "New Statesman",
+            "link": "https://www.newstatesman.com/this-england/2026/12/dreaming-of-a-filthy-christmas",
+            "headline": "Dreaming of a filthy Christmas",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m36",
+            "id": "8d67ed881bb959a2b21b1d89c35bb471b45db8dcfbba59e4f1b443f296daf3c9",
+            "outlet": "The Verge",
+            "link": "https://www.theverge.com/tech/1052944/fcc-6g-now-hype-cycle",
+            "headline": "The 6G hype cycle has just begun",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m37",
+            "id": "4fc343c8ea0d0de8e7a0dc27038219eee5deaea2edc2e3cde56fbf29493a3b32",
+            "outlet": "NPR",
+            "link": "https://www.npr.org/2026/12/09/nx-s1-6047514/best-games-2026-npr-gta-zelda",
+            "headline": "The best games of 2026, picked by NPR's staff",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m38",
+            "id": "ba8c8f2e862563dc19b217ddfcab2fd31ae2e4309cca1bb46bb9a9cbca19c67b",
+            "outlet": "Quanta Magazine",
+            "link": "https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207/",
+            "headline": "What Can We Learn From the Absurdity of Boltzmann Brains?",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m39",
+            "id": "2e90d8a4a2f792a83503870793895e9d12bdbff05ca3308d72fc767ebbf6c638",
+            "outlet": "MIT Technology Review",
+            "link": "https://www.technologyreview.com/2026/12/01/1148615/building-the-next-cognitive-network/",
+            "headline": "Building the next cognitive network",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m40",
+            "id": "8c2df18285f95a8dd742dc05a6e5a2a70ebb17f91b10a393a1e3b21cf42d58d9",
+            "outlet": "TechCrunch",
+            "link": "https://techcrunch.com/2026/12/09/founder-who-sold-fig-to-amazon-raises-41m-to-bring-vibe-coding-to-businesses/",
+            "headline": "Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m41",
+            "id": "4cc251f622b94006bffe183faa6cfd98448fcd2ebf5805a30e676a961961a9cd",
+            "outlet": "Fox News",
+            "link": "https://www.foxnews.com/politics/rubio-when-asked-he-stay-state-department-2028-presidential-race-looms-says-i-love-job",
+            "headline": "Rubio, when asked if he will stay at State Department as 2028 presidential race looms, says 'I love this job'",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m42",
+            "id": "ffe2b1e1bcad3c40746e7161d853d6a62a53ea408b67af5196ae604889396471",
+            "outlet": "NBC News",
+            "link": "https://www.nbcnews.com/now/video/federal-reserve-hikes-interest-rates-for-second-time-this-year-274967109779",
+            "headline": "Federal Reserve hikes interest rates for second time this year",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m43",
+            "id": "eb84adeec2d89fe3799fca1540247ce2091d1d5d94fac709f8f04ed8f1d55617",
+            "outlet": "Daily Mirror",
+            "link": "https://www.mirror.co.uk/news/uk-news/james-blunt-beats-taylor-swift-37960904",
+            "headline": "James Blunt beats Taylor Swift as UK's top trending music artist on Google in 2026",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m44",
+            "id": "5870fd6e76ab13bfcb972ba95e13dc43db9b0f6dfecbe91e75b616e1fd153a57",
+            "outlet": "ScienceDaily",
+            "link": "https://www.sciencedaily.com/releases/2026/12/261201200715.htm",
+            "headline": "Scientists discover fish from the 1800s still swimming in an American river",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m45",
+            "id": "93f1b97914cf6315f4d5b2f48666f58277dd646ef3d95b6221fa31047bf7cbc1",
+            "outlet": "Mother Jones",
+            "link": "https://www.motherjones.com/politics/2026/12/the-new-york-times-bought-a-fun-movie-site-i-like-im-nervous/",
+            "headline": "The New York Times Bought a Fun Movie Site I Like. I’m Nervous.",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m46",
+            "id": "ca3b84f7d147351eb70a8c27632f8d39e51b46badcaa17eaf9eb19a2e3836c50",
+            "outlet": "Sky News",
+            "link": "https://news.sky.com/story/four-men-arrested-over-raf-fairford-incident-released-with-no-further-action-13619990",
+            "headline": "Four men arrested over RAF Fairford incident released with no further action",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m47",
+            "id": "ce10220cd058e4ae3e87a31f20fd53351b7453f17c47e326710b72e1e40edb4e",
+            "outlet": "BleepingComputer",
+            "link": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/",
+            "headline": "Ivanti warns of max-severity ITSM remote code execution flaw",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m48",
+            "id": "4927036322840d9b83ecfe357bc710d725d7a64b45b13e674a85514e83fef1cc",
+            "outlet": "Ars Technica",
+            "link": "https://arstechnica.com/gadgets/2026/12/vinyl-in-2026-the-state-of-an-unlikely-music-industry-survivor/",
+            "headline": "Vinyl in 2026: The state of an unlikely music-industry survivor",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m49",
+            "id": "12169ffc89b8005a20c7a000516df3f045cd65588c61f352510fdcb70bc599f5",
+            "outlet": "ABC News Australia",
+            "link": "https://www.abc.net.au/news/2026-12-10/australia-school-report-card/107480342",
+            "headline": "'Troubling' patterns across Australian schools in new annual report card",
+            "level": "NONE",
+            "hits": []
+        },
+        {
+            "k": "m50",
+            "id": "65ab75b2776957af2ad2449c5669b1c8856c0db50ce5b8bb9739a44fda0f3a38",
+            "outlet": "Nature",
+            "link": "https://www.nature.com/articles/s41586-026-11419-1",
+            "headline": "Rapid global growth and intensification of dengue since 1990",
+            "level": "NONE",
+            "hits": []
+        }
+    ]
+}

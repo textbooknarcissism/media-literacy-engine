@@ -1,0 +1,509 @@
+{
+  "month": "2026-12",
+  "answers": {
+    "f01": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f02": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f03": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f04": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": "This is clear but might be the wrong flag considering the \"bombshell statement\" tease"
+    },
+    "f05": {
+      "clear": null,
+      "helps": null,
+      "miss": null,
+      "note": "this one is certainly clickbait but not sure how to define it"
+    },
+    "f06": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f07": {
+      "clear": false,
+      "helps": false,
+      "miss": null,
+      "note": ""
+    },
+    "f08": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": "maybe? this ones tricky"
+    },
+    "f09": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": "the initial flag is wrong \"the secret to\" but the \"may be hiding\" is pretty speculative"
+    },
+    "f10": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f11": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": "its multiple flags but i think the could tranform is the stronger one to flag as speculative"
+    },
+    "f12": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f13": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": "its a little click-baity and they position it as a Q&A"
+    },
+    "f14": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f15": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f16": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f17": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": "its vague sourcing, speculative and opinion"
+    },
+    "f18": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f19": {
+      "clear": false,
+      "helps": false,
+      "miss": null,
+      "note": ""
+    },
+    "f20": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": "multiple withheld details words could be flagged here"
+    },
+    "f21": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f22": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f23": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f24": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f25": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f26": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": "thug is certainly an alarmist word and bordline racist here."
+    },
+    "f27": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f28": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f29": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f30": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f31": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f32": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f33": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "f34": {
+      "clear": true,
+      "helps": true,
+      "miss": null,
+      "note": ""
+    },
+    "m01": {
+      "clear": null,
+      "helps": null,
+      "miss": true,
+      "note": "feels like a loaded question"
+    },
+    "m02": {
+      "clear": null,
+      "helps": null,
+      "miss": true,
+      "note": "this feels like it could be flagged but not sure what"
+    },
+    "m03": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m04": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m05": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m06": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m07": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m08": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m09": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m10": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m11": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m12": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m13": {
+      "clear": null,
+      "helps": null,
+      "miss": true,
+      "note": "loaded question"
+    },
+    "m14": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m15": {
+      "clear": null,
+      "helps": null,
+      "miss": true,
+      "note": "article makes it sounds like there's a massive influx happening"
+    },
+    "m16": {
+      "clear": null,
+      "helps": null,
+      "miss": true,
+      "note": "they are using language to make it sound bigger than it probably is but where the data? feels like an opinion tbh"
+    },
+    "m17": {
+      "clear": null,
+      "helps": null,
+      "miss": true,
+      "note": "progressive left scrambling? who is that exactly? is this social scraping?"
+    },
+    "m18": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m19": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m20": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m21": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m22": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m23": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m24": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m25": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m26": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m27": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m28": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m29": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m30": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m31": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m32": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m33": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m34": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m35": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m36": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m37": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m38": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m39": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m40": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m41": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m42": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m43": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m44": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m45": {
+      "clear": null,
+      "helps": null,
+      "miss": true,
+      "note": "whats the site?"
+    },
+    "m46": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m47": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m48": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m49": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    },
+    "m50": {
+      "clear": null,
+      "helps": null,
+      "miss": false,
+      "note": ""
+    }
+  }
+}

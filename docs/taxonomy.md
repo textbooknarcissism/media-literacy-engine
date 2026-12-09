@@ -2,7 +2,7 @@
 
 Plain-language reference for what the Media Literacy Engine detects. The working version (the
 actual words and numbers) is in
-`core/flagging/src/main/resources/rulepack-v1.json`. If the two disagree, the
+`core/flagging/src/jvmMain/resources/rulepack-v1.json`. If the two disagree, the
 JSON is what the engine actually does.
 Why each line falls where it does, and the evidence for it, is in
 [positions.md](positions.md).

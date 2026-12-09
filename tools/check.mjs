@@ -33,7 +33,7 @@ const MODULES = [
     .filter((name) => existsSync(join(root, "tools", name, "build.gradle.kts")))
     .map((name) => `tools/${name}`),
 ];
-const GATE_PATHS = /^(fixtures\/|core\/flagging\/src\/main\/resources\/rulepack|core\/flagging\/src\/main\/kotlin\/com\/medialiteracy\/flagging\/Signals\.kt)/;
+const GATE_PATHS = /^(fixtures\/|core\/flagging\/src\/(main|jvmMain)\/resources\/rulepack|core\/flagging\/src\/(main|commonMain)\/kotlin\/com\/medialiteracy\/flagging\/Signals\.kt)/;
 const GRADLE_PATHS = /^(build\.gradle\.kts|settings\.gradle\.kts|gradle\/|gradle\.properties)/;
 
 function git(...args) {
@@ -107,7 +107,7 @@ function versionProblem() {
   if (!released) return "CHANGELOG.md: the newest release has no 'Rule pack N, codebook M.' line.";
   const [, version, pack, codebook] = released;
   const unreleased = (changelog.match(/^## Unreleased\s*\n([\s\S]*?)^## /m) || [null, ""])[1].trim();
-  const packNow = JSON.parse(readFileSync(join(root, "core/flagging/src/main/resources/rulepack-v1.json"), "utf8")).version;
+  const packNow = JSON.parse(readFileSync(join(root, "core/flagging/src/jvmMain/resources/rulepack-v1.json"), "utf8")).version;
   const codebookNow = Number((readFileSync(join(root, "docs/benchmark/codebook.md"), "utf8").match(/\*\*Version (\d+)\*\*/) || [])[1]);
   const moved = [];
   if (packNow !== Number(pack)) moved.push(`rule pack is ${packNow}, ${version} shipped ${pack}`);
@@ -133,7 +133,7 @@ function docsProblems(level) {
   const rel = changelog.match(/^## (\d+\.\d+\.\d+) \(.*\)\s*\n+Rule pack (\d+), codebook (\d+)\./m);
   if (!rel) return [];
   const [, version, relPack, relCodebook] = rel;
-  const pack = JSON.parse(read("core/flagging/src/main/resources/rulepack-v1.json")).version;
+  const pack = JSON.parse(read("core/flagging/src/jvmMain/resources/rulepack-v1.json")).version;
   const codebook = Number((read("docs/benchmark/codebook.md").match(/\*\*Version (\d+)\*\*/) || [])[1]);
   const facts = [
     // [file, pattern with one capture, expected value, what it is]

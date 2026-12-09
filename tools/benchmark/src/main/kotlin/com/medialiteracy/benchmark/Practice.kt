@@ -24,7 +24,7 @@ import java.io.File
  * returns today. `why` for a case comes from tools/practice/why.json, if present.
  */
 object Practice {
-    private const val DECK = "core/flagging/src/test/resources/edge-cases.tsv"
+    private const val DECK = "core/flagging/src/jvmTest/resources/edge-cases.tsv"
     private const val WHY = "tools/practice/why.json"
     private const val OUT = "build/practice/cases.json"
 

@@ -17,10 +17,10 @@ import com.medialiteracy.model.PatternHit
 object SummaryContextResolver {
 
     private val JUNK_BLOCKS = Regex(
-        """<(script|style|noscript|svg|head|nav|header|footer|aside|form|figure)\b[^>]*>.*?</\1>""",
-        setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL),
+        """<(script|style|noscript|svg|head|nav|header|footer|aside|form|figure)\b[^>]*>[\s\S]*?</\1>""",
+        RegexOption.IGNORE_CASE,
     )
-    private val COMMENTS = Regex("""<!--.*?-->""", RegexOption.DOT_MATCHES_ALL)
+    private val COMMENTS = Regex("""<!--[\s\S]*?-->""")
     private val TAG = Regex("""<[^>]+>""")
 
     /** Common RSS trailing noise or syndication boilerplate. */
@@ -46,7 +46,7 @@ object SummaryContextResolver {
 
     /** Major medical/scientific breakthrough claims in headlines that warrant checking for buried caveats. */
     private val HEADLINE_SCIENCE_CLAIM = Regex(
-        """\b(?:(?:could\s+|may\s+|might\s+|can\s+)?(?:cures?|curing|halts?|halting|reverses?|reversing|eliminates?|eliminating|wipes?\s+out|wiping\s+out|stops?|stopping|prevents?|preventing|kills?|killing|destroys?|destroying|combats?|combating|eradicates?|eradicating|treats?|treating)\s+(?:nearly\s+all\s+|all\s+)?(?:cancer|tumou?rs?|leukemia|alzheimer'?s(?:\s+(?:memory\s+loss|disease|symptoms?))?|dementia|parkinson'?s(?:\s+disease)?|diabetes|age?ing|baldness|obesity|memory\s+loss|hearing\s+loss|blindness|paralysis|infections?|viruses?|disease)|miracle\s+cure|breakthrough\s+(?:drug|treatment|therapy|pill)|revolutionary\s+(?:drug|treatment|therapy|pill)|game-changing\s+therapy|cure\s+for\s+(?:cancer|alzheimer'?s|dementia|age?ing|baldness|diabetes|parkinson'?s)|(?:compound|drug|molecule|therapy|treatment|antibody|pill|method|way)\s+(?:that\s+)?(?:could\s+|may\s+|might\s+|can\s+)?(?:cures?|halts?|reverses?|eliminates?|wipes?\s+out|stops?|prevents?|kills?|destroys?)\s+(?:cancer|tumou?rs?|leukemia|alzheimer'?s(?:\s+(?:memory\s+loss|disease|symptoms?))?|dementia|parkinson'?s(?:\s+disease)?|diabetes|age?ing|baldness|obesity|memory\s+loss|disease))\b""",
+        """(?<![\p{L}\p{N}]-)\b(?:(?:could\s+|may\s+|might\s+|can\s+)?(?:cures?|curing|halts?|halting|reverses?|reversing|eliminates?|eliminating|wipes?\s+out|wiping\s+out|stops?|stopping|prevents?|preventing|kills?|killing|destroys?|destroying|combats?|combating|eradicates?|eradicating|treats?|treating)\s+(?:nearly\s+all\s+|all\s+)?(?:cancer|tumou?rs?|leukemia|alzheimer'?s(?:\s+(?:memory\s+loss|disease|symptoms?))?|dementia|parkinson'?s(?:\s+disease)?|diabetes|age?ing|baldness|obesity|memory\s+loss|hearing\s+loss|blindness|paralysis|infections?|viruses?|disease)|miracle\s+cure|breakthrough\s+(?:drug|treatment|therapy|pill)|revolutionary\s+(?:drug|treatment|therapy|pill)|game-changing\s+therapy|cure\s+for\s+(?:cancer|alzheimer'?s|dementia|age?ing|baldness|diabetes|parkinson'?s)|(?:compound|drug|molecule|therapy|treatment|antibody|pill|method|way)\s+(?:that\s+)?(?:could\s+|may\s+|might\s+|can\s+)?(?:cures?|halts?|reverses?|eliminates?|wipes?\s+out|stops?|prevents?|kills?|destroys?)\s+(?:cancer|tumou?rs?|leukemia|alzheimer'?s(?:\s+(?:memory\s+loss|disease|symptoms?))?|dementia|parkinson'?s(?:\s+disease)?|diabetes|age?ing|baldness|obesity|memory\s+loss|disease))\b""",
         RegexOption.IGNORE_CASE,
     )
 

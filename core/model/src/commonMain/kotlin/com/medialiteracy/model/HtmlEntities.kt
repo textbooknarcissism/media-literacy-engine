@@ -1,7 +1,5 @@
 package com.medialiteracy.model
 
-import java.util.Locale
-
 /**
  * High-performance, zero-allocation decoder for HTML named and numeric entities (e.g. &amp;, &#8217;).
  * Centralized in :core:model for shared reuse across feed parsers, context resolvers, and label tools.
@@ -57,7 +55,7 @@ object HtmlEntities {
                         entity.startsWith("#") -> {
                             entity.substring(1).toIntOrNull()?.toChar()?.toString()
                         }
-                        else -> NAMED_ENTITIES[entity.lowercase(Locale.US)]
+                        else -> NAMED_ENTITIES[entity.lowercase()]
                     }
                     if (replacement != null) {
                         sb.append(replacement)

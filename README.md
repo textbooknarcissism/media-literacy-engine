@@ -2,7 +2,7 @@
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-blue.svg)](https://kotlinlang.org)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-![Version](https://img.shields.io/badge/Version-1.5.2-informational.svg)
+![Version](https://img.shields.io/badge/Version-1.6.0-informational.svg)
 ![Network calls](https://img.shields.io/badge/Network%20Calls-None-lightgrey.svg)
 
 MLE is a deterministic, rule-based Kotlin library that detects eleven clickbait and manipulation techniques in English news headlines. Each match returns the technique, the exact character span and the rule that fired, plus a question that prompts closer scrutiny of the headline. It uses no model and makes no network calls.
@@ -127,7 +127,7 @@ This project gets better when people disagree with it. In rough order of how muc
 
 ## How well it works
 
-The numbers are published so you can judge it for yourself. They come from `./gradlew :tools:benchmark:run`, and the full report is [docs/benchmark-results.md](docs/benchmark-results.md). These are for rule pack 44.
+The numbers are published so you can judge it for yourself. They come from `./gradlew :tools:benchmark:run`, and the full report is [docs/benchmark-results.md](docs/benchmark-results.md). These are for rule pack 45.
 
 The main measure is a monthly review. A reviewer reads up to 50 headlines MLE flagged in that month's news and answers two questions about each. The target is 90% yes on both.
 
@@ -135,10 +135,11 @@ The main measure is a monthly review. A reviewer reads up to 50 headlines MLE fl
 | :--- | :--- | :--- |
 | October 2026 (33 headlines) | 28/33 (84.8%) | 23/33 (69.7%) |
 | November 2026 (30 headlines) | 28/30 (93.3%) | 28/30 (93.3%) |
+| December 2026 (34 headlines, 1 skipped) | 31/33 (93.9%) | 31/33 (93.9%) |
 
 The second measure is how often it leaves honest headlines alone, counted on headlines the rules were never tuned on. The target is 97.5%. It currently leaves alone 1,215 of 1,250 (97.2%), which is short of the target.
 
-The third number is reported but is not a goal: of the clickbait in those same sets, it catches 132 of 299 (44.1%). In November a reviewer also looked at 50 headlines it had left alone and called 23 of them an obvious miss.
+The third number is reported but is not a goal: of the clickbait in those same sets, it catches 132 of 299 (44.1%). In December a reviewer also looked at 50 headlines it had left alone and called 7 of them an obvious miss; November was 23 of 50.
 
 Read these with care. The sets are small, so one or two headlines move a rate by several points. The test headlines were labeled against the project's own [codebook](docs/benchmark/codebook.md): a language model drafted the labels without seeing the engine's answer, and a reviewer spot-checks them blind. How that works, and where it is weak, is in [docs/METHODOLOGY.md](docs/METHODOLOGY.md) and [docs/benchmark/review-process.md](docs/benchmark/review-process.md). The reasoning behind each line the codebook draws is in [docs/positions.md](docs/positions.md).
 

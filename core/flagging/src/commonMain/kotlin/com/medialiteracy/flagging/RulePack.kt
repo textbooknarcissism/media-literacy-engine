@@ -155,11 +155,7 @@ object RulePackLoader {
     private val json = Json { ignoreUnknownKeys = true }
 
     private val defaultPack by lazy {
-        load(
-            requireNotNull(RulePackLoader::class.java.getResourceAsStream("/rulepack-v1.json")) {
-                "rulepack-v1.json is missing from the build"
-            }.bufferedReader(Charsets.UTF_8).readText()
-        )
+        load(BUNDLED_RULEPACK_JSON)
     }
 
     /** Loads the rule file bundled inside the engine artifacts. Always valid and cached. */

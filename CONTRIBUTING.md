@@ -20,7 +20,7 @@ Please open an issue. A false positive is the priority: MLE flagged an honest he
 2. A rule must describe a clear case seen across several headlines. Do not add a phrase or a pattern taken from a single headline, because the memorization lint will reject it. Held-out rows are never used to write or tune a rule.
 3. Measure the false-flag risk first. Add your pattern and run the benchmark: it may match at most 0.5% of the tuning rows labeled `NONE`.
 4. Run the checks listed under Development below.
-5. Record the decision as a test. Add the headline to `core/flagging/src/test/resources/edge-cases.tsv` with what must and must not be flagged. `EdgeCasesTest` then stops a later rule pack from quietly undoing it.
+5. Record the decision as a test. Add the headline to `core/flagging/src/jvmTest/resources/edge-cases.tsv` with what must and must not be flagged. `EdgeCasesTest` then stops a later rule pack from quietly undoing it.
 6. Check the EVEN-HANDEDNESS section that `rule-eval` prints, to confirm the change does not introduce political or regional bias.
 7. Put before-and-after numbers in your pull request. "Left alone" must not drop. The catch rate may move, but it is not the point.
 

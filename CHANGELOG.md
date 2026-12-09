@@ -18,6 +18,17 @@ Work that is finished but not yet released sits under **Unreleased** at the top.
 
 Nothing yet.
 
+## 1.6.0 (2026-12-09)
+
+Rule pack 45, codebook 16. Fewer wrong flags and four new patterns, from the December 2026 flag review (31/33 clear, 31/33 helps, 7/50 obvious misses) and a Know News export. The engine also builds for iOS.
+
+- **Fewer wrong flags:** a negated explanation ("can't explain why"), a reason the headline gives right after a dash, a past "what if" ("could have been very different"), abbreviations inside a question ("Could A.I. Help…?"), a literal "won't have to", an example after "like this", a closing quote before "revealed", "realized how limited X was", "N ways X is…", urgency inside a named official's quote, "death sparks outrage", an editorial "Should we…?" debate, "devs detail how and why", and hyphenated words in the early-science check ("Bacteria-Killing Viruses"). "What happens next" is now a gentle flag instead of a strong one.
+- **New patterns:** "one of its cruelest practices" and similar, a closing "and causing problems", "emergency is here" and "break glass now", and a job-loss scare aimed at the reader inside a question.
+- **Kept as they were:** "could have been exposed" is still a guess, "reveals how and why" still holds back the answer, and an advice column's label ("Ask Amy:") still leaves a reader's dilemma flagged. Plain open questions ("Can Nigeria's opposition unite…?") and a guess credited to a named source ("…, Musk says") stay unflagged, however reliable the source.
+- **Kotlin Multiplatform:** `model` and `flagging` now build for the JVM, iOS devices (`iosArm64`) and the iOS simulator (`iosSimulatorArm64`). The rule pack is compiled into the library instead of read as a JVM resource. CI builds the iOS targets and runs a set of portable tests on the iOS simulator. `feeds` stays JVM-only.
+
+**For apps.** No code change: no technique is added or renamed, and no public class or function changed. Gradle builds keep the same coordinates (`com.medialiteracy:model`, `com.medialiteracy:flagging`) and pick the platform through Gradle module metadata, so copy the platform folders from `build/engine-release/` along with the root ones: `model`, `model-jvm`, `model-iosarm64` and `model-iossimulatorarm64`, the same four for `flagging`, and `feeds` as before. A build that reads plain Maven POMs without Gradle metadata must depend on `model-jvm` and `flagging-jvm`. Some headlines that were flagged before are no longer flagged, and a few new ones are.
+
 ## 1.5.2 (2026-12-02)
 
 Rule pack 44, codebook 16. Both unchanged, and no verdict changes. Notes in the edge cases and the labeled datasets use American spelling and neutral wording throughout, and a few comments and reference notes are reworded.

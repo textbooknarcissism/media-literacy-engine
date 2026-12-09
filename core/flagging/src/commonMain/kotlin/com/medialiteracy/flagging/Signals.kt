@@ -254,7 +254,8 @@ internal object Signals {
             """\bslam(?:s|med|ming)?\s+(?:into|onto)\b|""" +
             """\b(?:the|a|that|this|those|these|my|your|his|her|their|our)\s+blasted\b|""" +
             """\balarming\s+(?:the|its|his|her|their|our|many|some)\b|""" +
-            """\bbash(?:es|ed|ing)?\s+(?:a\s+|an\s+|his\s+|her\s+|their\s+)?(?:maiden\s+|quickfire\s+|rapid\s+|blistering\s+|unbeaten\s+)?(?:\d+\s+)?(?:ton|century|fifty|six(?:es)?|four(?:s)?|boundaries|boundary|homer|home\s+run|runs)\b""" +
+            """\bbash(?:es|ed|ing)?\s+(?:a\s+|an\s+|his\s+|her\s+|their\s+)?(?:maiden\s+|quickfire\s+|rapid\s+|blistering\s+|unbeaten\s+)?(?:\d+\s+)?(?:ton|century|fifty|six(?:es)?|four(?:s)?|boundaries|boundary|homer|home\s+run|runs)\b|""" +
+            """\b(?:death|killing|murder|shooting|slaying)\s+(?:(?:of|in)\s+)?(?:[\p{L}\p{N}'.-]+\s+){0,4}sparks?\s+outrage\b""" +
             """)""",
         RegexOption.IGNORE_CASE,
     )
@@ -320,7 +321,7 @@ internal object Signals {
      * ([ANSWER_AFTER_COLON]).
      */
     private val TELL_ALL_WHY_HOOK = Regex(
-        """\b(?:(?:reveal(?:s|ed)?|expose[sd]?|share[sd]?|explain(?:s|ed)?|unpack(?:s|ed)?|details?|detailed|tells|recalls?|recalled|recounts?|recounted)\s+(?:exactly\s+)?""" +
+        """\b(?!detail(?:s|ed)?\s+how\s+and\s+why\b)(?:(?:reveal(?:s|ed)?|expose[sd]?|share[sd]?|explain(?:s|ed)?|unpack(?:s|ed)?|details?|detailed|tells|recalls?|recalled|recounts?|recounted)\s+(?:exactly\s+)?""" +
             """(?:why\b|how\b(?!\s+(?:to|you\s+can)\b)|what\b(?!\s+to\b)(?!(?:\s+[\w'-]+){1,3}\s+(?:needs?\s+to|should|must)\s+(?:know|do)\b)|(?:(?:the|a|her|his|their|its)\s+)?(?:real\s+|true\s+|['"][^'"]{1,25}['"]\s+)?reasons?\b)|""" +
             """revealed:?\s+(?:why|how|what)\b)""",
         RegexOption.IGNORE_CASE,
@@ -338,7 +339,10 @@ internal object Signals {
      * answer ("'...I was convinced I would die': ... reveals how she learned to
      * cope").
      */
-    private val ANSWER_AFTER_COLON = Regex("""^[^:]*:\s*(?!['"])[\p{L}\p{N}][\p{L}\p{N}'-]*(?:\s+[\p{L}\p{N}][\p{L}\p{N}'-]*){2}""")
+    private val ANSWER_AFTER_COLON = Regex(
+        """^[^:]*:\s*(?!['"])[\p{L}\p{N}][\p{L}\p{N}'-]*(?:\s+[\p{L}\p{N}][\p{L}\p{N}'-]*){2}|(?:\s-\s*|\p{L}-)(?:if|because|since)\s+\S+(?:\s+\S+){2}""",
+        RegexOption.IGNORE_CASE,
+    )
 
     /**
      * Keeps an announced-answer match unless the answer follows it or the
@@ -356,7 +360,7 @@ internal object Signals {
      * devs to explain why" (Know News export, 2026-11-30).
      */
     private val DUTY_TO_EXPLAIN = Regex(
-        """\b(?:have|has|had|needs?|must|require[sd]?|requiring|forced|asked|ordered|told)\s+(?:[\p{L}'’-]+\s+){0,2}to\s+explain\s+(?:exactly\s+)?why$""",
+        """\b(?:(?:have|has|had|needs?|must|require[sd]?|requiring|forced|asked|ordered|told)\s+(?:[\p{L}'’-]+\s+){0,2}to|(?:can't|cannot|couldn't|won't|wouldn't|didn't|doesn't|don't|unable\s+to|refuse[sd]?\s+to|fail(?:s|ed)?\s+to))\s+explain\s+(?:exactly\s+)?(?:why|how|what)$""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -448,7 +452,7 @@ internal object Signals {
         RegexOption.IGNORE_CASE,
     )
     /** A past or negated "could": "could only watch", "could not stop". A negated "may" or "might" is still a guess. */
-    private val COULD_PAST_AFTER = Regex("""^\s*(?:only|barely|hardly|not|never|no\s+longer|do\s+(?:nothing|little))\b""", RegexOption.IGNORE_CASE)
+    private val COULD_PAST_AFTER = Regex("""^\s*(?:only|barely|hardly|not|never|no\s+longer|do\s+(?:nothing|little)|have\s+been\s+(?:(?:very|much|so|far|a\s+lot|quite)\s+)?(?:different|worse|better|avoided|prevented|stopped|saved|so\s+much\s+\p{L}+)\b)""", RegexOption.IGNORE_CASE)
 
     /**
      * Who is guessing, said at either end: "Homan: Trump Administration Could…"
@@ -467,6 +471,7 @@ internal object Signals {
     )
 
     private val COUNTERFACTUAL_EXPLAINER = Regex("""^\W*(?:How|Why)\b""")
+    private val GUESS_SENTENCE_END = Regex("""(?<!\b\p{L})(?<!\b(?:Dr|Mr|Mrs|Ms|Prof|Sen|Rep|Gov|Gen|St|vs))\.(?!\p{L})|[!?]""")
 
     private fun unownedGuess(headline: String, articleType: ArticleType?): List<MatchResult> {
         if (labelledOpinion(headline, articleType).isNotEmpty()) return emptyList()
@@ -478,8 +483,7 @@ internal object Signals {
         return GUESS_MODAL.findAll(headline).filter { m ->
             val before = headline.substring(0, m.range.first)
             val after = headline.substring(m.range.last + 1)
-            val sentenceEnd = after.indexOfFirst { it == '.' || it == '!' || it == '?' }
-            val inQuestion = sentenceEnd >= 0 && after[sentenceEnd] == '?'
+            val inQuestion = GUESS_SENTENCE_END.find(after)?.value == "?"
             quoted.none { it.overlaps(m.range) } &&
                 !inQuestion &&
                 !GUESS_NOT_A_GUESS_BEFORE.containsMatchIn(before) &&
@@ -620,7 +624,7 @@ internal object Signals {
 
     /** Listicle format with relative clauses, second-person pronouns, or narrative subjects, allowing 0-2 adjectives. */
     private val VIRAL_LISTICLE_HOOK = Regex(
-        """^\d+\s+(?:(?:[A-Za-z-]+\s+){0,2})?(?!ways\s+to\b)(?!ways\s+(?!you\b)[\p{L}-]+\s+(?:could|can|might|may|should)\b)(?:times|things|reasons|ways|products|photos|pictures|tweets|posts|confessions|facts|recipes|secrets|charts|hacks|lessons|signs|gifs|illustrations|moments|jokes|outfits|items|tricks|comebacks|decorations|memes|quotes|mistakes|errors|habits)\s+(?:[A-Z][\p{L}'.-]*|that|you|to|every|only|who|will|we|from|in|about|wish|sum\s+up|are\b|everyone|nobody|never)\b""",
+        """^\d+\s+(?:(?:[A-Za-z-]+\s+){0,2})?(?!ways\s+to\b)(?!ways\s+(?!you\b|your\b)(?:[\p{L}'’.-]+\s+){1,5}(?:is|are|was|were|has|have|could|can|might|may|should)\b)(?:times|things|reasons|ways|products|photos|pictures|tweets|posts|confessions|facts|recipes|secrets|charts|hacks|lessons|signs|gifs|illustrations|moments|jokes|outfits|items|tricks|comebacks|decorations|memes|quotes|mistakes|errors|habits)\s+(?:[A-Z][\p{L}'.-]*|that|you|to|every|only|who|will|we|from|in|about|wish|sum\s+up|are\b|everyone|nobody|never)\b""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -902,6 +906,7 @@ internal object Signals {
 
     /** "an F1 race like this before": the thing was named just before "like this". */
     private val NAMED_THEN_LIKE = Regex("""\b(?:a|an|the)\s+[\p{L}\p{N}-]+(?:\s+[\p{L}\p{N}-]+){0,2}\s+like\s+$""", RegexOption.IGNORE_CASE)
+    private val ILLUSTRATIVE_LIKE_BEFORE = Regex("""(?:,\s*like|\bsuch\s+as|\bincluding)\s+$""", RegexOption.IGNORE_CASE)
 
     /**
      * Where a sentence-case label before a colon ends, when the label names
@@ -949,6 +954,7 @@ internal object Signals {
                 phraseLength == 0 || norm.first() in NOT_A_HIDDEN_REFERENT -> null
                 phraseLength == 1 && norm.first() in DEGREE_WORDS && (words.size == 1 || words[0].last() in ".,;:?!") -> null
                 NAMED_THEN_LIKE.containsMatchIn(headline.substring(0, m.range.first)) -> null
+                ILLUSTRATIVE_LIKE_BEFORE.containsMatchIn(headline.substring(0, m.range.first)) -> null
                 labelEnd >= 0 && m.range.first > labelEnd -> null
                 midSentenceCapital -> null
                 namedInside -> null
@@ -959,8 +965,9 @@ internal object Signals {
                 PRICE.containsMatchIn(headline.removeRange(m.range)) && SALES_CUE.containsMatchIn(headline) -> null
                 else -> {
                     val group = m.groups[1] ?: return@mapNotNull null
+                    val groupStart = m.range.first + m.value.indexOf(group.value)
                     val lastWord = NON_SPACE_RUN.findAll(group.value).elementAt(phraseLength - 1)
-                    var end = group.range.first + lastWord.range.last
+                    var end = groupStart + lastWord.range.last
                     while (end > m.range.first && headline[end] in ".,;:?!") end--
                     SpanMatchResult(m.range.first..end, headline.substring(m.range.first, end + 1))
                 }
@@ -1067,7 +1074,7 @@ internal object Signals {
      * labeled prominent, and no headline labeled NONE in the 2026 tuning data.
      */
     private val CATAPHORIC_SECOND_PERSON_GAP = Regex(
-        """\b(?:you\s+probably\s+(?:(?:didn't|don't|never)(?!\s+(?:have|own|play|need|want|use|like|eat|drink|watch)\b)|missed|forgot|won't\s+have|already\s+forgot|qualify\s+to|definitely\s+have|shouldn't\s+try)|""" +
+        """\b(?:you\s+probably\s+(?:(?:didn't|don't|never)(?!\s+(?:have|own|play|need|want|use|like|eat|drink|watch)\b)|missed|forgot|won't\s+have(?!\s+to\b)|already\s+forgot|qualify\s+to|definitely\s+have|shouldn't\s+try)|""" +
             """(?:things?|facts?|details?|products?|jokes?|traditions?|hacks?)\s+you\s+probably\b)""",
         RegexOption.IGNORE_CASE,
     )
@@ -1407,7 +1414,7 @@ internal object Signals {
             """^\W*One\s+(?:simple|everyday|common|easy|small|surprising)\s+(?:habit|trick|thing|food|change|exercise|drink|mistake|phrase|workout|ingredient)\b|""" +
             """^\W*Only\s+one\s+\w+|""" +
             // "A sleeper Senate battleground…", "one of the biggest fears about…", "one of the scariest games I have ever played".
-            """\b(?:a|an)\s+(?:sleeper|dark-horse)\s+\p{L}+|\bone\s+of\s+the\s+(?:biggest|worst|scariest|strangest|weirdest|most\s+\p{L}+)\s+(?!in\b|of\b)\p{L}+|\bone\s+of\s+(?:this|the|last)\s+(?:year|week|season|decade)['’]s\s+(?:biggest|worst|most\s+\p{L}+)\b)(?![^:]*:\s*[A-Z]\p{L}+\s+\p{L}+)""",
+            """\b(?:a|an)\s+(?:sleeper|dark-horse)\s+\p{L}+|\bone\s+of\s+(?:the|its|his|her|their)\s+(?:biggest|worst|scariest|strangest|weirdest|cruell?est|craziest|wildest|most\s+\p{L}+)\s+(?!in\b|of\b)\p{L}+|\bone\s+of\s+(?:this|the|last)\s+(?:year|week|season|decade)['’]s\s+(?:biggest|worst|most\s+\p{L}+)\b)(?![^:]*:\s*[A-Z]\p{L}+\s+\p{L}+)""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -1509,7 +1516,7 @@ internal object Signals {
         """\bwhat\s+(?:can|could)\s+(?:possibly\s+)?go\s+wrong\s*\?|""" +
             """\b(?:was|were|is|are)\s+[^?]{2,40}?\s+right\s+to\b(?=[^?]*\?)|""" +
             """\bis\s+it\s+time\s+for\s+(?:[\p{L}'’.-]+\s+){1,3}to\s+(?:quit|go|resign|step\s+down|stand\s+down|leave|retire|be\s+sacked)\b(?=[^?]*\?)|""" +
-            """\b(?:is|are)\b[^?]{1,60}?\b(?:killing|ruining|destroying|wrecking|poisoning)\s+(?:your|our|us)\b(?=[^?]*\?)|""" +
+            """\b(?:(?:is|are)\b[^?]{1,60}?\b(?:killing|ruining|destroying|wrecking|poisoning)\s+(?:your|our|us)|before\s+[^?]{1,35}?\b(?:takes?|steals?|replaces?|wipes?\s+out)\s+your\s+(?:jobs?|career|livelihood|savings))\b(?=[^?]*\?)|""" +
             """\s-\s*but\s+(?:are|is|will|can|could|should|would|do|does)\b[^?|]{0,50}\?(?=\s*(?:\|.*)?$)|""" +
             """\bwhy\b[^?]{0,80}?\bso\s+(?:bad|easily|obsessed)\b(?=[^?]*\?)|""" +
             """(?<=[.!]\s)Why\s+now\?|""" +
@@ -1696,7 +1703,7 @@ internal object Signals {
      * about "I", "we", "it", "this" or "my" after a first-person sentence.
      */
     private val READER_DILEMMA_QUESTION = Regex(
-        """^(?=.*\b(?:I|I['’]m|My|We|Our)\b)[^?]{20,}[.!:]\s*(?:Should|Do|Can|Is|Am|Are|Would)\s+(?:I|we|it|this|that|my)\b[^?]{0,90}\?\s*$""",
+        """^(?=[^?]*?\b(?:I|I['’]m|I['’]ve|My|We|Our)\b[^?]*?[.!:]\s*(?:Should|Do|Can|Is|Am|Are|Would)\s+(?:I|we|it|this|that|my)\b)[^?]{20,}[.!:]\s*(?:Should|Do|Can|Is|Am|Are|Would)\s+(?:I|we|it|this|that|my)\b[^?]{0,90}\?\s*$""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -1852,8 +1859,14 @@ internal object Signals {
         RegexOption.IGNORE_CASE,
     )
 
+    /** "realized how limited console tech was" states the degree; "realized how the finale was filmed" and "how much it was" still hold it back. */
+    private val STATED_HOW_DEGREE = Regex("""^\s+(?!(?:the|a|an|his|her|their|its|my|your|our|this|that|these|those|he|she|they|it|we|you|i|much|many|far|long|often)\b)[\p{L}-]+\s+(?:[\p{L}'-]+\s+){1,3}(?:was|were|is|are)\b""", RegexOption.IGNORE_CASE)
+
     /** "…'s Romance With Costar Revealed": the withheld thing, whatever its noun, closed by the reveal. */
-    private val SLOT_REVEALED = Regex("""'s?\s+(?:[\p{L}\p{N}'-]+\s+){1,6}(?:revealed|unveiled|unearthed|exposed)\s*$""", RegexOption.IGNORE_CASE)
+    private val SLOT_REVEALED = Regex(
+        """(?<=\p{L})'s\s+(?:[\p{L}\p{N}'-]+\s+){1,6}(?:revealed|unveiled|unearthed|exposed)\s*$|(?<=\p{L}s)'\s+(?:[\p{L}\p{N}'-]+\s+){1,6}(?:revealed|unveiled|unearthed|exposed)\s*$""",
+        RegexOption.IGNORE_CASE,
+    )
 
     /** "an unexpected Metroidvania twist" names the thing: a capitalized word in a sentence-case headline is a name, not a description. */
     private fun describesNotNames(headline: String, match: MatchResult): Boolean {
@@ -1904,7 +1917,10 @@ internal object Signals {
     private val STATEMENT_SLOT = Regex("""\b(?:statement|message|tribute|post)\s*$""", RegexOption.IGNORE_CASE)
 
     /** A roundup's label after the names it covers: "WATCH: Kim Kardashian, Tay Keith, Millie Bobby Brown: Here's what's trending" (2026-11-12: lazy, not a trick). */
-    private val TRENDING_ROUNDUP = Regex("""\bhere(?:'s|’s|s)\s+what(?:'s|’s|\s+is)\s+trending\b""", RegexOption.IGNORE_CASE)
+    private val TRENDING_ROUNDUP = Regex(
+        """\bhere(?:'s|’s|s|\s+is)\s+what(?:(?:'s|’s|\s+is)\s+trending\b|[^.?!]{1,45}\b(?:googled|searched|watched|streamed|read|bought)\s+most\b)""",
+        RegexOption.IGNORE_CASE,
+    )
 
     /**
      * A verb of destruction used of words, not things: "destroys rival in fiery debate", "torched on social media",
@@ -2041,7 +2057,7 @@ internal object Signals {
 
     /** An aside that sells instead of telling: "But Of Course There's A Catch", "(It Works Like Magic)", "and it's wild", "and we're honestly not surprised". */
     private val HOOK_ASIDE = Regex(
-        """[,–—-]\s*(?:and|but)\s+(?:it(?:'s|’s|\s+is)\s+(?:wild|insane|hilarious|genius|perfect|brilliant|a\s+must-\w+)|of\s+course\s+there(?:'s|’s)\s+a\s+catch|we(?:'re|’re)\s+(?:honestly\s+)?not\s+surprised)|\(It\s+Works\s+[^)]{3,30}\)|\bthere(?:'s|’s)\s+a\s+catch\b""",
+        """[,–—-]\s*(?:and|but)\s+(?:it(?:'s|’s|\s+is)\s+(?:wild|insane|hilarious|genius|perfect|brilliant|a\s+must-\w+)|of\s+course\s+there(?:'s|’s)\s+a\s+catch|we(?:'re|’re)\s+(?:honestly\s+)?not\s+surprised|(?:it(?:'s|’s|\s+is)\s+)?(?:causing|creating|sparking|posing)\s+(?:new\s+|big\s+|major\s+|serious\s+)?(?:problems?|trouble|concerns?|headaches?)\s*[.!]?$)|\(It\s+Works\s+[^)]{3,30}\)|\bthere(?:'s|’s)\s+a\s+catch\b""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -2064,7 +2080,7 @@ internal object Signals {
         },
         "counted_slot" to regexMatcher(COUNTED_SLOT) { headline, match -> slotKept(headline, match) && !HOW_TO_LEAD.containsMatchIn(headline) },
         "negated_guess" to regexMatcher(NEGATED_GUESS, ::negatedGuessNotAContrast),
-        "reaction_what" to regexMatcher(REACTION_WHAT),
+        "reaction_what" to regexMatcher(REACTION_WHAT) { headline, match -> !(match.value.endsWith("how", ignoreCase = true) && STATED_HOW_DEGREE.containsMatchIn(headline.substring(match.range.last + 1))) },
         "fond_descriptor" to regexMatcher(FOND_DESCRIPTOR, ::announcedAnswerKept),
         "pointed_person" to regexMatcher(POINTED_PERSON),
         "announced_list" to regexMatcher(ANNOUNCED_LIST),
@@ -2092,7 +2108,7 @@ internal object Signals {
         "then_twist" to regexMatcher(THEN_TWIST),
         "bare_this" to regexMatcher(BARE_THIS),
         "disclosed_slot" to regexMatcher(DISCLOSED_SLOT, ::slotKept),
-        "slot_revealed" to regexMatcher(SLOT_REVEALED),
+        "slot_revealed" to regexMatcher(SLOT_REVEALED) { headline, match -> QUOTED_SPEECH.findAll(headline).none { it.range.last == match.range.first || it.range.last == match.range.first + 1 } },
         "multiple_exclamations" to regexMatcher(MANY_BANGS),
         "numeric_claim" to regexMatcher(NUMERIC_CLAIM),
         "teaser_prefix" to regexMatcher(TEASER_PREFIX),
@@ -2421,7 +2437,7 @@ internal object Signals {
     private fun trailingBylineStart(headline: String): Int {
         val suffix = TRAILING_BYLINE.find(headline) ?: return Int.MAX_VALUE
         val bylineText = suffix.groupValues[1].trim()
-        val words = bylineText.split(WHITESPACE).map { it.uppercase(java.util.Locale.US) }
+        val words = bylineText.split(WHITESPACE).map { it.uppercase() }
         val isTeaser = words.any { it in TABLOID_SHOUT_WORDS || it in NON_BYLINE_WORDS }
         return if (isTeaser) Int.MAX_VALUE else suffix.range.first
     }

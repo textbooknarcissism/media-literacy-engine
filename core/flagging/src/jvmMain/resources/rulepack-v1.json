@@ -1,6 +1,6 @@
 {
-  "version": 44,
-  "notes": "Version 44 (2026-11-30, codebook 16 unchanged): a guess nobody owns that carries an early-science claim is shown as early science alone, as codebook 16 says (\"Scientists discover miracle cure that could end ageing\"). Version 43 (2026-11-30, codebook 16): a guess nobody owns, the outlet's own \"could\", \"may\" or \"might\" carrying the news with nobody named as the one guessing, is speculative_hedge (signal unowned_guess), from the reviewer's Know News exports. Version 42 (2026-11-30, codebook 15 unchanged) adds the teases from two Know News exports that a reviewer flagged and the reviews agreed on. tease_formula: an unnamed catch (\"comes with a catch\"; a named one such as \"a $299 monthly catch\" is left alone) and a closing \"— with an asterisk\". counted_slot: \"one big flaw\", \"one big gripe\", downsides and drawbacks. crowd_reaction: \"pissed\" (\"People are pissed about…\"). intrigue_slot: \"mind-bending\", \"mind-blowing\", \"jaw-dropping\". leading_question: \"X. What's the reality?\" (still cancelled by a named speaker, so \"Xi said … What's the reality?\" stays unflagged). None of these match a tuning row labeled NONE. Version 41 (same day) removed 34 wrong flags from the same exports; see CHANGELOG.md.",
+  "version": 45,
+  "notes": "Version 45 (2026-12-09, codebook 16 unchanged): precision fixes and four patterns from the December 2026 flag review and a reader's Know News export. Wrong flags removed on negated explanations (\"can't explain why\"), explanations given after a dash, past counterfactual \"could have been\", abbreviations inside questions, \"won't have to\", illustrative \"like this...\", non-possessive quotes before \"revealed\", \"realized how [adjective] X was\", \"N ways X is...\", quoted urgency, \"death sparks outrage\", editorial debate questions, and hyphenated modifiers in lab-caveat checks (\"Bacteria-Killing Viruses\"). \"what happens next\" moves to gentle strength. Added: \"one of its/their [superlative] [nouns]\", closing \"- and causing problems\", \"emergency is here\" / \"break glass now\", and reader job-loss scares inside questions. Version 44 (2026-11-30, codebook 16 unchanged): a guess nobody owns that carries an early-science claim is shown as early science alone, as codebook 16 says (\"Scientists discover miracle cure that could end ageing\"). Version 43 (2026-11-30, codebook 16): a guess nobody owns, the outlet's own \"could\", \"may\" or \"might\" carrying the news with nobody named as the one guessing, is speculative_hedge (signal unowned_guess), from the reviewer's Know News exports. Version 42 (2026-11-30, codebook 15 unchanged) adds the teases from two Know News exports that a reviewer flagged and the reviews agreed on. tease_formula: an unnamed catch (\"comes with a catch\"; a named one such as \"a $299 monthly catch\" is left alone) and a closing \"— with an asterisk\". counted_slot: \"one big flaw\", \"one big gripe\", downsides and drawbacks. crowd_reaction: \"pissed\" (\"People are pissed about…\"). intrigue_slot: \"mind-bending\", \"mind-blowing\", \"jaw-dropping\". leading_question: \"X. What's the reality?\" (still cancelled by a named speaker, so \"Xi said … What's the reality?\" stays unflagged). None of these match a tuning row labeled NONE. Version 41 (same day) removed 34 wrong flags from the same exports; see CHANGELOG.md.",
   "allCapsAllowlist": [],
   "thresholds": {
     "subtle": 0.5,
@@ -92,7 +92,9 @@
         "nightmare for",
         "nightmare winter",
         "nightmare summer",
-        "nightmare ahead"
+        "nightmare ahead",
+        "emergency is here",
+        "break glass now"
       ],
       "signals": [
         "pseudo_reassurance_alarm"
@@ -664,7 +666,6 @@
         "you wont believe",
         "the reason will shock you",
         "this changes everything",
-        "what happens next",
         "the truth about",
         "will surprise you",
         "not what you think",
@@ -772,7 +773,8 @@
         "says how",
         "fate confirmed",
         "fate revealed",
-        "fate sealed"
+        "fate sealed",
+        "what happens next"
       ],
       "noticeSignals": [
         "broadsheet_feature_why",
@@ -975,6 +977,9 @@
       ],
       "noticeSignals": [
         "emphasis_caps"
+      ],
+      "muteSignals": [
+        "quoted_speech"
       ]
     },
     {

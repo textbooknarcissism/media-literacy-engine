@@ -4,7 +4,7 @@ Research on clickbait and persuasive framing defines techniques in general: with
 
 This document records MLE's answers, the reasons for them, the research they rest on, where they go further than that research, and the evidence MLE has gathered for each. The [codebook](benchmark/codebook.md) is the operational version, written for people labeling headlines; this is the reasoning behind it. Where research is silent or draws the line elsewhere, the project decides, and its own labeled data tests the decision.
 
-**Version:** 2026-11-30, codebook version 16, rule pack 44.
+**Version:** 2026-12-09, codebook version 16, rule pack 45.
 
 **Read position 17 first.** Since 2026-10-22 MLE is run as a teaching tool, not a filter: it speaks only when a flag is clearly right and teaches something, and its catch rate is reported but never a target. Positions 14 and 16 record the period before that; their catch-rate targets and the 70% decision rule are retired.
 
@@ -400,7 +400,7 @@ Two experiments added learned word weights to the rules. On version 8 labels the
 2. No stricter modes or tiers. MLE speaks or stays silent.
 3. Catch rate is never a goal.
 
-The codebook only changes in numbered versions; rule packs ship monthly with the flag review; and the decisions made in each review are kept as tests (`core/flagging/src/test/resources/edge-cases.tsv`), so a later rule pack cannot quietly undo them.
+The codebook only changes in numbered versions; rule packs ship monthly with the flag review; and the decisions made in each review are kept as tests (`core/flagging/src/jvmTest/resources/edge-cases.tsv`), so a later rule pack cannot quietly undo them.
 
 **Evidence so far.** The first flag review (October 2026: 366 headlines harvested from 2026-10-19, 33 flagged, all reviewed) scored clear case 28/33 (84.8%) [69–93%] and helps a reader 23/33 (69.7%) [53–83%], both short of 90%. MLE mostly flagged the right headlines but often named the wrong technique or underlined the wrong words. Reading the stories behind the reviewer's notes led to codebook versions 11 and 12 and rule packs 32 and 33. Re-run on the same headlines, the rules now meet 32 of the 35 recorded decisions; three stay open. That re-run is not independent, because the rules were written from those headlines: November's review is the honest test. Held-out left alone moved from 96.6% to 96.7%; it is still short of 97.5%, and those wrong flags are the first precision work.
 
