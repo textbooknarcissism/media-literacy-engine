@@ -44,13 +44,7 @@ Codebook version 12, rule pack 35. Intake `docs/benchmark/flag-review/2026-11/in
 
 **Answered no** (candidates for docs/teaching-reset-2026-10.md §7: a "not clear" is a precision fix, a "doesn't help" a wording fix)
 
-- f09, not clear, doesn't help: Look Closer: A Mysterious Pair of Mittens _(The Atlantic; Withheld detail -> "A Mysterious Pair")_ Reviewer: the article is about something specific not really looking to decieve the reader
-- f15, not clear, doesn't help: Andrew Sachs’ granddaughter issues statement in support of Russell Brand before sentencing _(The Independent; Withheld detail -> "issues statement")_ Reviewer: issues statement in support kinda says it all
+- f09, not clear, doesn't help: Look Closer: A Mysterious Pair of Mittens _(The Atlantic; Withheld detail -> "A Mysterious Pair")_
+- f15, not clear, doesn't help: Andrew Sachs’ granddaughter issues statement in support of Russell Brand before sentencing _(The Independent; Withheld detail -> "issues statement")_
 
-**Notes on headlines answered yes**
-
-- f01: Professor tells BBC the 1 'most concerning' impact of polar vortex in UK — not snow _(Daily Express; Withheld detail -> " — not snow")_ Reviewer: not snow or most concerning seem like they both would work
-- f11: A New Approach Could Eliminate “Zombie” Cancer Cells That Survive Chemotherapy _(SciTechDaily; Early science -> "Eliminate")_ Reviewer: could and eliminate are doing the work here
-- f17: ‘We had the worst fight’: I want my husband to retire at 65, but I don’t want to lose his $280,000 salary. Is that unreasonable? _(MarketWatch; Withheld detail -> "‘We had the worst fight’: I want my husband to retire at 65, but I don’t want to lose his $280,000 salary. Is that unreasonable?")_ Reviewer: this whole title is rage bait
-- f18: A Strange Quantum Theorem Has Killed Einstein’s Reality _(Quanta Magazine; Withheld detail -> "A Strange Quantum")_ Reviewer: feels like an opinion
-
+The reviewer's free-text notes are not published.

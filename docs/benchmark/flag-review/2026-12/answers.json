@@ -23,13 +23,13 @@
       "clear": true,
       "helps": true,
       "miss": null,
-      "note": "This is clear but might be the wrong flag considering the \"bombshell statement\" tease"
+      "note": ""
     },
     "f05": {
       "clear": null,
       "helps": null,
       "miss": null,
-      "note": "this one is certainly clickbait but not sure how to define it"
+      "note": ""
     },
     "f06": {
       "clear": true,
@@ -47,13 +47,13 @@
       "clear": true,
       "helps": true,
       "miss": null,
-      "note": "maybe? this ones tricky"
+      "note": ""
     },
     "f09": {
       "clear": true,
       "helps": true,
       "miss": null,
-      "note": "the initial flag is wrong \"the secret to\" but the \"may be hiding\" is pretty speculative"
+      "note": ""
     },
     "f10": {
       "clear": true,
@@ -65,7 +65,7 @@
       "clear": true,
       "helps": true,
       "miss": null,
-      "note": "its multiple flags but i think the could tranform is the stronger one to flag as speculative"
+      "note": ""
     },
     "f12": {
       "clear": true,
@@ -77,7 +77,7 @@
       "clear": true,
       "helps": true,
       "miss": null,
-      "note": "its a little click-baity and they position it as a Q&A"
+      "note": ""
     },
     "f14": {
       "clear": true,
@@ -101,7 +101,7 @@
       "clear": true,
       "helps": true,
       "miss": null,
-      "note": "its vague sourcing, speculative and opinion"
+      "note": ""
     },
     "f18": {
       "clear": true,
@@ -119,7 +119,7 @@
       "clear": true,
       "helps": true,
       "miss": null,
-      "note": "multiple withheld details words could be flagged here"
+      "note": ""
     },
     "f21": {
       "clear": true,
@@ -155,7 +155,7 @@
       "clear": true,
       "helps": true,
       "miss": null,
-      "note": "thug is certainly an alarmist word and bordline racist here."
+      "note": ""
     },
     "f27": {
       "clear": true,
@@ -209,13 +209,13 @@
       "clear": null,
       "helps": null,
       "miss": true,
-      "note": "feels like a loaded question"
+      "note": ""
     },
     "m02": {
       "clear": null,
       "helps": null,
       "miss": true,
-      "note": "this feels like it could be flagged but not sure what"
+      "note": ""
     },
     "m03": {
       "clear": null,
@@ -281,7 +281,7 @@
       "clear": null,
       "helps": null,
       "miss": true,
-      "note": "loaded question"
+      "note": ""
     },
     "m14": {
       "clear": null,
@@ -293,19 +293,19 @@
       "clear": null,
       "helps": null,
       "miss": true,
-      "note": "article makes it sounds like there's a massive influx happening"
+      "note": ""
     },
     "m16": {
       "clear": null,
       "helps": null,
       "miss": true,
-      "note": "they are using language to make it sound bigger than it probably is but where the data? feels like an opinion tbh"
+      "note": ""
     },
     "m17": {
       "clear": null,
       "helps": null,
       "miss": true,
-      "note": "progressive left scrambling? who is that exactly? is this social scraping?"
+      "note": ""
     },
     "m18": {
       "clear": null,
@@ -473,7 +473,7 @@
       "clear": null,
       "helps": null,
       "miss": true,
-      "note": "whats the site?"
+      "note": ""
     },
     "m46": {
       "clear": null,
